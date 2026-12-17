@@ -25,7 +25,7 @@ Validé sur une vidéo réelle (« Le Raconteur », 40 s) le 17 décembre 2026.
    - une clé API Gemini dans `GEMINI_API_KEY` (voix, gratuit avec quota).
 3. Moteur de sons : cloner https://github.com/whaleyxbt/claude-motion dans `~/tools/claude-motion` (module `sfx`).
 4. Script de voix : `scripts/voice.py` appelle un petit script `tts.py` (Gemini TTS, usage `python tts.py <texte> <sortie.wav> <voix>`, consigne de style lue dans `TTS_STYLE`). Il est fourni dans `scripts/tts.py` (variable `TC_TTS` pour en utiliser un autre).
-5. Mettre votre photo de profil dans `template/assets/img/profil.jpg` (sinon un rond bleu la remplace).
+5. La photo de profil du modèle (`template/assets/img/profil.jpg`) est celle du compte Le Raconteur : remplacez-la par la vôtre.
 
 Ensuite, il suffit de demander à Claude Code « une vidéo Trois Coups 16:9 sur <sujet> ». Le mode d'emploi complet est dans `SKILL.md`.
 
