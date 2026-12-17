@@ -1,6 +1,6 @@
-# Style Trois Coups 16:9 (cinéma) : skill pour Claude Code
+# Style Trois Coups cinéma (16:9 ou 9:16) : skill pour Claude Code
 
-Un skill pour fabriquer des vidéos de motion design en 16:9 (1920x1080, 60 i/s), dans un style cinéma inspiré des vidéos de l'agence Trois Coups, **sur n'importe quel sujet**.
+Un skill pour fabriquer des vidéos de motion design en 16:9 (1920x1080) ou en vertical 9:16 (1080x1920), à 60 i/s, dans un style cinéma inspiré des vidéos de l'agence Trois Coups, **sur n'importe quel sujet**.
 
 Le style en bref :
 - un seul décor bleu nuit, éclairé par un halo qui suit l'objet important ;
@@ -36,6 +36,7 @@ Ensuite, il suffit de demander à Claude Code « une vidéo Trois Coups 16:9 sur
 - `SKILL.md` : les 12 règles du style, la méthode pas à pas, l'API du moteur, les pièges connus.
 - `template/` : projet de départ (démo de 15 s, moteur `tc16-engine.js`, feuille de sons).
 - `examples/raconteur-v3/` : la vidéo validée (scènes, sons, texte).
+- `examples/test-9x16/` : test vertical de 12 s (téléphone, cartes empilées barrées, éclosion). Mode d'emploi du 9:16 dans `SKILL.md`.
 - `examples/pouvoir-30s/` : 30 s construites phrase par phrase (écran dans l'écran, croix, éclosion, mots, formes, chiffres, image dessinée, clap barré, orbe).
 - `scripts/` : voix, mixage, captures de contrôle, rendu.
 

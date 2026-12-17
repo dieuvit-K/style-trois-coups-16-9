@@ -4,7 +4,8 @@ const { chromium } = require('playwright'); const path = require('path'); const 
   const [proj, out, ...ts] = process.argv.slice(2); fs.mkdirSync(out, {recursive:true});
   const exe = process.env.HOME + '/.cache/ms-playwright/chromium_headless_shell-1243/chrome-headless-shell-linux-arm64/chrome-headless-shell';
   const b = await chromium.launch(fs.existsSync(exe) ? {executablePath: exe, args:['--no-sandbox']} : {});
-  const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
+  const VW = +(process.env.TC_W || 1920), VH = +(process.env.TC_H || 1080);
+  const p = await b.newPage({ viewport: { width: VW, height: VH } });
   p.on('pageerror', e => console.log('ERREUR PAGE', e.message)); p.on('console', m => { if (m.type()==='error') console.log('CONSOLE', m.text()); });
   await p.goto('file://' + path.resolve(proj, 'index.html'), {waitUntil:'domcontentloaded'});
   // ne jamais renvoyer la timeline ni document.fonts depuis evaluate (blocage)

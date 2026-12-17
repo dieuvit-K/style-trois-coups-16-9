@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- Test 9:16 du style Trois Coups (V1) · 12 premières secondes de « Le pouvoir du motion design » · 2026-12-17 -->
+<style>
+@font-face { font-family: 'InterV'; src: url('assets/fonts/Inter.ttf') format('truetype'); font-weight: 100 900; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #05070f; }
+#main { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: 'InterV', sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+canvas { position: absolute; left: 0; top: 0; }
+.grp { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+.abs { position: absolute; }
+.ph { position: absolute; left: 0; width: 1080px; text-align: center; font-weight: 580; white-space: nowrap; }
+.ln { display: block; }
+.w { display: inline-block; position: relative; opacity: 0; }
+.ul { position: absolute; left: 3%; right: 3%; bottom: -.02em; height: .07em; border-radius: .04em; background: #9fb0ff; box-shadow: 0 0 14px rgba(140,160,255,.8); transform: scaleX(0); transform-origin: 0 50%; }
+.glass { background: linear-gradient(180deg, rgba(150,160,235,.14), rgba(60,68,140,.07)); border: 1.5px solid rgba(255,255,255,.13); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.09), 0 30px 70px rgba(0,0,0,.45); }
+#scr { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+#inner { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; transform-origin: 0 0; }
+#bezel { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; border-radius: 110px; pointer-events: none;
+  box-shadow: 0 0 0 26px rgba(30,36,80,.95), 0 0 0 30px rgba(170,180,255,.35), 0 0 140px 40px rgba(70,90,230,.35), 0 60px 120px rgba(0,0,0,.6); }
+#notch { position: absolute; left: 400px; top: 40px; width: 280px; height: 70px; border-radius: 35px; background: #05070f; }
+.brk { position: absolute; width: 170px; height: 170px; border-color: rgba(230,235,255,.7); border-style: solid; border-width: 0; }
+#rec { position: absolute; left: 110px; top: 190px; font-size: 76px; font-weight: 650; letter-spacing: 2px; display: flex; align-items: center; gap: 26px; }
+#recdot { width: 58px; height: 58px; border-radius: 50%; background: #ff4d63; box-shadow: 0 0 30px #ff4d63; }
+#recx { position: absolute; left: -16px; right: -16px; top: 50%; height: 10px; margin-top: -5px; border-radius: 5px; background: #fff; box-shadow: 0 0 18px #fff; transform: scaleX(0); transform-origin: 0 50%; }
+#tc { position: absolute; right: 110px; top: 198px; font-size: 64px; font-weight: 560; font-variant-numeric: tabular-nums; color: rgba(255,255,255,.85); }
+#scan { position: absolute; left: 0; width: 1080px; height: 300px; background: linear-gradient(180deg, rgba(140,160,255,0), rgba(140,160,255,.10), rgba(140,160,255,0)); }
+#nofilm { position: absolute; left: 540px; top: 960px; height: 190px; padding: 0 64px; border-radius: 95px; display: flex; align-items: center; gap: 30px; font-size: 88px; font-weight: 620; white-space: nowrap; opacity: 0; }
+.ic { position: absolute; left: 190px; width: 700px; height: 300px; border-radius: 40px; }
+.ic .ico { position: absolute; left: 50px; top: 50px; width: 200px; height: 200px; display: flex; align-items: center; justify-content: center; }
+.ic .lab { position: absolute; left: 290px; top: 100px; font-size: 84px; font-weight: 600; }
+.xs { position: absolute; left: -30px; top: -30px; overflow: visible; }
+.xs path { fill: none; stroke: #ff5468; stroke-width: 24; stroke-linecap: round; filter: drop-shadow(0 0 14px rgba(255,80,100,.85)); }
+.ring { position: absolute; left: 540px; top: 960px; width: 200px; height: 200px; margin: -100px 0 0 -100px; border-radius: 50%; border: 4px solid rgba(190,200,255,.9); box-shadow: 0 0 30px rgba(140,160,255,.8), inset 0 0 30px rgba(140,160,255,.5); opacity: 0; }
+.pt { position: absolute; left: 0; top: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 12px 3px rgba(170,185,255,.9); }
+.shp { position: absolute; left: 0; top: 0; }
+#rays { position: absolute; left: 540px; top: 960px; width: 3000px; height: 3000px; margin: -1500px 0 0 -1500px; border-radius: 50%; opacity: 0;
+  background: repeating-conic-gradient(from 0deg, rgba(150,165,255,.16) 0deg 3deg, rgba(150,165,255,0) 3deg 15deg);
+  -webkit-mask-image: radial-gradient(circle, #000 5%, rgba(0,0,0,0) 60%); mask-image: radial-gradient(circle, #000 5%, rgba(0,0,0,0) 60%); }
+#core { position: absolute; left: 540px; top: 960px; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; background: #fff; box-shadow: 0 0 40px 16px rgba(190,200,255,.9); opacity: 0; }
+#fade { position: absolute; inset: 0; background: #000; opacity: 0; }
+</style>
+<script src="assets/lib/gsap.min.js"></script>
+<script src="assets/lib/tc16-engine.js"></script>
+<script src="assets/times.js"></script>
+</head>
+<body>
+<div id="main" data-composition-id="main" data-width="1080" data-height="1920" data-duration="12.2">
+  <audio src="assets/mix.wav"></audio>
+  <canvas id="bgo" width="1080" height="1920"></canvas>
+  <div id="cam" class="grp">
+  <div id="scr">
+    <div id="inner">
+      <canvas id="bgi" width="1080" height="1920"></canvas>
+      <div id="G1" class="grp"><div id="scan"></div>
+        <div class="brk" style="left:80px;top:150px;border-left-width:9px;border-top-width:9px"></div>
+        <div class="brk" style="right:80px;top:150px;border-right-width:9px;border-top-width:9px"></div>
+        <div class="brk" style="left:80px;bottom:150px;border-left-width:9px;border-bottom-width:9px"></div>
+        <div class="brk" style="right:80px;bottom:150px;border-right-width:9px;border-bottom-width:9px"></div>
+        <div class="abs" style="left:480px;top:900px;width:120px;height:120px"><div class="abs" style="left:56px;top:0;width:8px;height:120px;background:rgba(230,235,255,.5)"></div><div class="abs" style="left:0;top:56px;width:120px;height:8px;background:rgba(230,235,255,.5)"></div></div>
+        <div id="rec"><div id="recdot"></div><span>REC</span><div id="recx"></div></div>
+        <div id="tc">00:00:00</div>
+        <div id="nofilm" class="glass"></div>
+        <div id="notch"></div>
+      </div>
+      <div id="G2" class="grp"><div id="rowA" class="abs" style="left:0;top:0;width:1080px;height:1920px"></div></div>
+      <div id="G3" class="grp"><div id="rays"></div></div>
+    </div>
+    <div id="bezel"></div>
+  </div>
+  </div>
+  <div id="top" class="grp"></div>
+  <div id="fade"></div>
+</div>
+<script>
+(function(){
+const {$, el, show, prog, lerp, clamp, E, curve, fx, phrase, phExit} = TC;
+TC.W = 1080; TC.H = 1920;
+const DUR = 12.2, W = 1080, H = 1920, CX = 540, CY = 960;
+const vis = (g, o) => { g.style.display = o > 0.003 ? '' : 'none'; return show(g, o); };
+const rnd = (k, s) => { const r = Math.sin(k*127.1 + (s||0)*311.7)*43758.5453; return r - Math.floor(r); };
+const sv = (w, d) => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const IC = {
+  cam: s => sv(s,'<rect x="2.5" y="7" width="13" height="10" rx="2"/><path d="M15.5 10.5l6-3.5v10l-6-3.5"/>'),
+  user: s => sv(s,'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'),
+  decor: s => sv(s,'<path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9.5 21v-6h5v6M8 11h2M14 11h2"/>'),
+};
+const CROSS = (parent, w, h) => { const s = document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('class','xs'); s.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  s.setAttribute('width', w); s.setAttribute('height', h);
+  s.innerHTML = `<path pathLength="1" d="M${w*.1} ${h*.14} L${w*.9} ${h*.86}"/><path pathLength="1" d="M${w*.9} ${h*.14} L${w*.1} ${h*.86}"/>`;
+  parent.appendChild(s); return s; };
+const drawCross = (s, t, t0) => { const [a, b] = s.querySelectorAll('path');
+  for (const [p, d] of [[a, prog(t,t0,t0+0.2,E.o3)], [b, prog(t,t0+0.13,t0+0.33,E.o3)]]){ p.style.strokeDasharray = '1 1'; p.style.strokeDashoffset = 1 - d; p.style.opacity = d > 0 ? 1 : 0; } };
+const inner = $('#inner'), bezel = $('#bezel'), top = $('#top'), bgi = $('#bgi'), bgo = $('#bgo');
+
+const P1 = [T(0,'vous'),T(0,'regarder'),T(0,'une'),T(0,'video'),T(0,'rien'),T(0,'na'),T(0,'ete'),T(0,'filme')];
+const XT = [T(1,'camera'), T(1,'dacteur'), T(1,'decor')];
+const tTout = T(2,'tout');
+
+/* écran = un téléphone : vu de l'extérieur, puis on plonge dedans */
+const ry1 = curve([[0,-30],[1.3,-10],[2.7,6]]), rx1 = curve([[0,12],[2.7,-3]]);
+function screenK(t){
+  let k = 0.5*(1 + 0.05*prog(t,0,4.8)), cy = 1180;
+  const dive = prog(t,4.8,5.4,E.ioq); k = lerp(k, 1, dive); cy = lerp(cy, CY, dive);
+  return {k, cy, dive};
+}
+
+/* 1 · « rien n'a été filmé » */
+const pA1 = phrase(top, 'Vous regardez | une *vidéo* où rien | n\'a été _filmé_.', [P1[0],P1[1],P1[2],P1[3],T(0,'dans'),P1[4],P1[5],P1[6],P1[7]], {y:170, fs:92});
+$('#nofilm').innerHTML = `<span style="color:#ff6b7c">0</span><span>image filmée</span>`;
+const BRK = [...document.querySelectorAll('#G1 .brk')];
+function g1(t){
+  if (!vis($('#G1'), 1 - prog(t,5.1,5.45))) return;
+  $('#scan').style.top = (((t*520) % 2300) - 300) + 'px';
+  const off = prog(t,P1[4],P1[4]+0.3), dot = $('#recdot');
+  dot.style.background = `rgb(${Math.round(lerp(255,90,off))},${Math.round(lerp(77,95,off))},${Math.round(lerp(99,130,off))})`;
+  dot.style.boxShadow = `0 0 ${30*(1-off)}px #ff4d63`;
+  dot.style.opacity = off >= 1 ? 1 : (Math.sin(t*7) > 0 ? 1 : 0.45);
+  $('#recx').style.transform = `scaleX(${prog(t,P1[4]+0.05,P1[4]+0.35,E.o3)})`;
+  $('#tc').style.opacity = 0.55 + 0.45*Math.abs(Math.sin(t*2.2));
+  $('#tc').style.color = off > 0.5 ? '#ff8c99' : 'rgba(255,255,255,.85)';
+  BRK.forEach((b,k) => { const d = 12*Math.sin(t*2 + k); b.style.transform = `translate(${(k%2?-1:1)*d}px,${(k<2?1:-1)*d}px)`; });
+  const nf = prog(t,P1[7]-0.05,P1[7]+0.3,E.back), N = $('#nofilm');
+  N.style.opacity = clamp(nf,0,1)*(1 - prog(t,4.75,5.0));
+  N.style.transform = `translate(-50%,-50%) scale(${lerp(0.7,1,clamp(nf,0,1.2))})`;
+  N.style.filter = nf < 0.98 ? `blur(${10*(1-clamp(nf,0,1))}px)` : 'none';
+}
+
+/* 2 · cartes empilées, barrées en rouge, la caméra descend de l'une à l'autre */
+const rowA = $('#rowA');
+const CY2 = [860, 1200, 1540];
+const cards2 = [['cam','Caméra'],['user','Acteur'],['decor','Décor']].map((a,k) => { const c = el('div','ic glass',rowA,`top:${CY2[k]-150}px`,`<div class="ico">${IC[a[0]](190)}</div><div class="lab">${a[1]}</div>`); c._x = CROSS(c, 320, 320); c._x.style.left = '20px'; c._x.style.top = '-10px'; c._s = el('div','abs',c,'left:280px;top:146px;height:12px;width:340px;border-radius:6px;background:#ff5468;box-shadow:0 0 14px rgba(255,80,100,.85);transform:scaleX(0);transform-origin:0 50%'); return c; });
+const pA2 = phrase($('#G2'), 'Pas de *caméra*, | pas d\'acteur, | pas de *décor*.', [T(1,'pas'),T(1,'de'),T(1,'camera'),T(1,'pas',2),T(1,'dacteur'),T(1,'pas',3),T(1,'de',2),T(1,'decor')], {y:150, fs:100});
+XT.forEach((t0,k) => TC.sparks(CX-180, CY2[k]+130, t0+0.1, 12, 420, false, 3+k));
+TC.sparks(CX, 1600, 8.75, 18, 700, true, 11);
+const camY2 = curve([[5.3,300],[XT[0]+0.15,260],[XT[1]+0.15,0],[XT[2]+0.15,-170],[8.15,-160],[8.6,0]]);
+const camS2 = curve([[5.3,1.1],[8.15,1.1],[8.6,0.98]]);
+function g2(t){
+  if (!vis($('#G2'), prog(t,5.25,5.5) * (1 - prog(t,9.05,9.3)))) return;
+  const fall = prog(t,8.6,9.2,E.i2), s = camS2(t);
+  rowA.style.transformOrigin = `${CX}px 1200px`;
+  rowA.style.transform = `translate(0px,${camY2(t)}px) scale(${s}) perspective(1600px) rotateX(${-0.01*camY2(t) + 4*Math.sin(t*0.9)}deg) rotateY(${5*Math.sin(t*0.8)}deg)`;
+  cards2.forEach((c,k) => {
+    const a = prog(t, XT[k]-0.5, XT[k]-0.1, E.expo), hit = prog(t, XT[k]+0.02, XT[k]+0.4), kick = Math.exp(-Math.pow((t-XT[k]-0.12)/0.07,2));
+    c.style.opacity = a * lerp(1, 0.6, hit) * (1 - fall);
+    c.style.transform = `translate(${lerp(260*(k%2?1:-1),0,a) + 10*kick}px, ${8*Math.sin(t*1.3+k*2) + 500*fall}px) perspective(1200px) rotateY(${lerp(k%2?40:-40,0,a)}deg) rotate(${(k-1)*10*fall}deg) scale(${lerp(0.85,1,a) - 0.04*hit})`;
+    c.style.filter = a < 0.98 ? `blur(${14*(1-a)}px)` : (hit > 0.01 ? `saturate(${1-0.6*hit})` : 'none');
+    const hot = Math.max(0, 1 - Math.abs(t - XT[k])*2.5);
+    c.style.boxShadow = `0 0 ${70*hot}px rgba(110,130,255,${.75*hot}), inset 0 1.5px 0 rgba(255,255,255,.09), 0 30px 70px rgba(0,0,0,.45)`;
+    drawCross(c._x, t, XT[k]+0.02); c._s.style.transform = `scaleX(${prog(t, XT[k]+0.2, XT[k]+0.45, E.o3)})`;
+  });
+  phExit(pA2, t, 8.7);
+}
+
+/* 3 · « et pourtant, tout prend vie » */
+const G3 = $('#G3');
+const rings = [0,1,2].map(() => el('div','ring',G3));
+const core = el('div','',G3); core.id = 'core';
+const PTS = []; for (let k=0;k<90;k++){ const s = 4 + 9*rnd(k,1); PTS.push({d: el('div','pt',G3,`width:${s}px;height:${s}px;margin:${-s/2}px 0 0 ${-s/2}px`), a: rnd(k,2)*Math.PI*2, v: 420 + 700*rnd(k,3), ph: rnd(k,4)*6}); }
+document.body.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b4beff"/><stop offset="1" stop-color="#4a66f5"/></linearGradient><linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c39bff"/><stop offset="1" stop-color="#5b3fd1"/></linearGradient></defs></svg>');
+const SHP = [
+  '<svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="46" fill="url(#gA)"/></svg>',
+  '<svg width="120" height="120" viewBox="0 0 120 120"><rect x="18" y="18" width="84" height="84" rx="18" fill="none" stroke="#b4beff" stroke-width="9"/></svg>',
+  '<svg width="120" height="120" viewBox="0 0 120 120"><path d="M60 14L108 100H12z" fill="url(#gB)"/></svg>',
+  '<svg width="120" height="120" viewBox="0 0 120 120"><path d="M60 16v88M16 60h88" stroke="#e6e9ff" stroke-width="12" stroke-linecap="round"/></svg>',
+  '<svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="42" fill="none" stroke="#9b6cff" stroke-width="9" stroke-dasharray="12 10"/></svg>'];
+const SH3 = []; for (let k=0;k<14;k++){ SH3.push({d: el('div','shp',G3,'',SHP[k%5]), a: -Math.PI/2 + k*(Math.PI*2/14) + 0.2*rnd(k,7), rx: 400 + 60*rnd(k,8), ry: 700 + 90*rnd(k,9), sz: 0.8 + 0.6*rnd(k,10), ph: rnd(k,11)*6}); }
+const pA3 = phrase(G3, 'Et pourtant, | tout prend *vie* | sous vos yeux.', [T(2,'et'),T(2,'pourtant'),T(2,'tout'),T(2,'prend'),T(2,'vie'),T(2,'sous'),T(2,'vos'),T(2,'yeux')], {y:780, fs:116});
+function g3(t){
+  if (!vis(G3, prog(t,9.0,9.2))) return;
+  G3.style.transformOrigin = `${CX}px ${CY}px`; G3.style.transform = `scale(${1 + 0.06*prog(t,9,12.2)})`;
+  const b = t - tTout;
+  core.style.opacity = prog(t,9.1,9.4) * (b < 0 ? 1 : 1 - prog(t,tTout,tTout+0.25)); core.style.transform = `scale(${1 + 0.35*Math.sin(t*9)})`;
+  rings.forEach((r,k) => { const p = prog(t, tTout + k*0.16, tTout + k*0.16 + 1.3, E.o3); r.style.opacity = p > 0 && p < 1 ? (1-p) : 0; r.style.transform = `scale(${0.2 + 12*p})`; });
+  $('#rays').style.opacity = 0.9*prog(t,tTout,tTout+0.5); $('#rays').style.transform = `rotate(${t*9}deg)`;
+  PTS.forEach(p => {
+    if (b <= 0){ const c = prog(t, 9.15, tTout, E.i2), r = p.v*1.2*(1 - c) + 30;
+      p.d.style.opacity = t < 9.15 ? 0 : 0.7*prog(t,9.15,9.4)*(0.5 + 0.5*Math.abs(Math.sin(t*3+p.ph)));
+      p.d.style.transform = `translate(${CX + 0.6*r*Math.cos(p.a + 1.2*c)}px,${CY + r*Math.sin(p.a + 1.2*c)}px)`; return; }
+    const r = p.v*(1 - Math.exp(-b*1.6)) + 40*b;
+    p.d.style.opacity = prog(b,0,0.1) * (0.45 + 0.45*Math.abs(Math.sin(t*2.3+p.ph)));
+    p.d.style.transform = `translate(${CX + 0.6*r*Math.cos(p.a) + 20*Math.sin(t*1.4+p.ph)}px,${CY + r*Math.sin(p.a) + 20*Math.cos(t*1.2+p.ph)}px)`; });
+  SH3.forEach((s,k) => { const d = b - 0.04*k; if (d <= 0){ s.d.style.opacity = 0; return; }
+    const p = 1 - Math.exp(-d*2.6), a = s.a + 0.08*t;
+    s.d.style.opacity = prog(d,0,0.15)*0.95;
+    s.d.style.transform = `translate(${CX + p*s.rx*Math.cos(a) - 60}px,${CY + p*s.ry*Math.sin(a) - 60 + 14*Math.sin(t*1.6+s.ph)}px) rotate(${(k%2?-1:1)*(t*60 + 90*p)}deg) scale(${s.sz*(0.3 + 0.7*p)})`;
+    s.d.style.filter = p < 0.85 ? `blur(${8*(1-p/0.85)}px)` : 'none'; });
+}
+
+function update(t){
+  TC.wordFrame(t);
+  const S = screenK(t), k = S.k;
+  const ryv = (t < 2.7 ? ry1(t) : 6*Math.cos((t-2.7)*0.9)) * (1 - prog(t,4.8,5.4));
+  const rxv = (t < 2.7 ? rx1(t) : -3) * (1 - prog(t,4.8,5.4));
+  $('#scr').style.transformOrigin = `${CX}px ${S.cy}px`;
+  $('#scr').style.transform = t < 5.4 ? `perspective(2200px) rotateY(${ryv}deg) rotateX(${rxv}deg)` : 'none';
+  $('#scr').style.filter = t < 1.4 ? `blur(${16*(1 - prog(t,0,1.4,E.o3))}px)` : 'none';
+  const xf = `translate(${CX - CX*k}px,${S.cy - CY*k}px) scale(${k})`;
+  inner.style.transform = xf; bezel.style.transform = xf;
+  inner.style.borderRadius = (k > 0.995 ? 0 : 110) + 'px';
+  bezel.style.opacity = 1 - prog(k, 0.85, 0.99);
+  // caméra : plongée sur le REC puis retour au centre
+  { const p1 = prog(t,2.75,3.25,E.ioq), p2 = prog(t,4.05,4.45,E.ioq), p3 = prog(t,4.8,5.4,E.ioq);
+    const cs = lerp(lerp(lerp(1, 2.0 + 0.12*prog(t,3.25,4.05), p1), 1.12, p2), 1, p3);
+    const fx0 = lerp(lerp(CX, CX - CX*k + 280*k, p1), CX, p2), fy0 = lerp(lerp(S.cy, S.cy - CY*k + 230*k, p1), S.cy, p2);
+    const tx = CX, ty = lerp(lerp(S.cy, 1150, p1), S.cy, p2);
+    $('#cam').style.transform = `translate(${tx - fx0*cs}px,${ty - fy0*cs}px) scale(${cs})`;
+    const v1 = Math.abs(prog(t,2.75,3.25) - prog(t-1/60,2.75,3.25)) + Math.abs(prog(t,4.05,4.45) - prog(t-1/60,4.05,4.45));
+    $('#cam').style.filter = v1 > 0.01 ? `blur(${clamp(v1*140,0,6)}px)` : 'none'; }
+  g1(t); g2(t); g3(t);
+  phExit(pA1, t, 4.7); vis(top, t < 5 ? 1 : 0);
+  let gx = CX, gy = CY, gi = 1;
+  if (t < 5.4) gi = lerp(0.35, 1, S.dive);
+  else if (t < 9.2){ const kk = t < XT[1]-0.2 ? 0 : t < XT[2]-0.2 ? 1 : 2; gy = CY2[kk] + camY2(t); }
+  else gi = lerp(0.4, 1.25, prog(t, tTout, tTout+0.4));
+  TC.bgInit(bgi);
+  TC.drawBG(t, { gx, gy, gi, waves: {a: 0.6*prog(t,tTout,tTout+0.8), y: 1720}, particles: t > 10 ? 1 : 0 });
+  if (k < 0.999){ TC.bgInit(bgo); TC.drawBG(t, { gx: CX, gy: S.cy, gi: 1, arc: {a: 0.7, head: lerp(200, 1100, prog(t,0,5)), base: 1700}, particles: 0.7 }); }
+  $('#fade').style.opacity = prog(t, 11.75, 12.2);
+}
+TC.run(DUR, update, () => {});
+})();
+</script>
+</body>
+</html>

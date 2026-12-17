@@ -1,9 +1,9 @@
 ---
 name: style-trois-coups-16-9
-description: Cinematic "Trois Coups" motion design in 16:9 (1920x1080, 60 fps, HyperFrames), validated on 2026-12-17 with the "Le Raconteur v3" video. One single dark night-blue set lit by a moving halo, glass UI objects that arrive in 3D perspective and come into focus, words that arrive one by one on the voice, long sentences filmed in a camera travelling then a pull-back that reveals everything, forward transitions (light orb, whip pan, dive into an object), a soft music bed plus one short dry UI sound per visible action, and an ending with the profile photo cut 1 to 2 s after the last line. Works for ANY subject: write the script, generate the Gemini voice, build scenes with the tc16 engine, render. Use it whenever Dieuvit asks for a Trois Coups video in 16:9, "TC 16:9", "style TC cinéma", "comme la vidéo du Raconteur v3", "même style que la v3", a horizontal / YouTube / landscape motion design video in the Trois Coups look, or "recrée ce style sur tel sujet", even if he does not name the skill. For vertical 9:16 Trois Coups (lavender cards), use `style-trois-coups`; for any other motion design, `video-plan-continu` stays the default.
+description: Cinematic "Trois Coups" motion design in 16:9 (1920x1080) or vertical 9:16 (1080x1920), 60 fps, HyperFrames, validated on 2026-12-17 with the "Le Raconteur v3" video. One single dark night-blue set lit by a moving halo, glass UI objects that arrive in 3D perspective and come into focus, words that arrive one by one on the voice, long sentences filmed in a camera travelling then a pull-back that reveals everything, forward transitions (light orb, whip pan, dive into an object), a soft music bed plus one short dry UI sound per visible action, and an ending with the profile photo cut 1 to 2 s after the last line. Works for ANY subject: write the script, generate the Gemini voice, build scenes with the tc16 engine, render. Use it whenever Dieuvit asks for a Trois Coups video in 16:9, "TC 16:9", "style TC cinéma", "comme la vidéo du Raconteur v3", "même style que la v3", a horizontal / YouTube / landscape motion design video in the Trois Coups look, the same dark cinematic style in vertical 9:16 ("TC cinéma en 9:16", "comme le test vertical", TikTok / Reels / Shorts in this look), or "recrée ce style sur tel sujet", even if he does not name the skill. For the older vertical Trois Coups with lavender backgrounds and white cards, use `style-trois-coups`; for any other motion design, `video-plan-continu` stays the default.
 ---
 
-# Style Trois Coups 16:9 (cinéma)
+# Style Trois Coups cinéma (16:9 or 9:16)
 
 Answer Dieuvit in French, short sentences, no em dash or en dash. Instructions below are in English on purpose (better understood by agents).
 
@@ -31,6 +31,7 @@ The look and motion are inspired by the Trois Coups agency; never put their name
 |---|---|
 | `template/` | Starter project: `index.html` (15 s demo of the 5 key gestures), `assets/lib/tc16-engine.js`, GSAP, Inter font, `son/cues.py` (sound sheet), `hyperframes.json` |
 | `template/assets/lib/tc16-engine.js` | The engine (API below). Do not fork it per video; add helpers in the project page |
+| `examples/test-9x16/` | Vertical 9:16 test (12 s): phone dive with REC push-in, stacked cards crossed and struck in red with a vertical travelling, converging particles then burst |
 | `examples/pouvoir-30s/` | Second validated base (2026-12-17, « ça va mieux »): 30 s of « Le pouvoir du motion design », every plan built for its sentence. Read it for: screen-in-screen loop (`screenK`: we dive into a screen at the start and pull back out of it at the end), REC push-in camera (`#cam`), cards crossed in red with a travelling, particles converging then bursting (« tout prend vie »), 4 zones filmed with whip pans then a pull-back to a 2x2 grid (typing text, morphing shapes `shapePath`, rolling counter + bars, an illustration drawn stroke by stroke that flies away), zones orbiting a crossed clapperboard, light orb + « motion design » capsule, live mini-cards around the screen |
 | `examples/raconteur-v3/` | The validated 40 s video: `index.html` (all scenes, written before the engine existed, read it for scene ideas and timings), `cues.py` (351 sounds), `script.txt` |
 | `scripts/voice.py` | Gemini TTS + cut of the spoken instruction + pauses between sentences + word times per sentence (`times.json`) |
@@ -62,6 +63,16 @@ The look and motion are inspired by the Trois Coups agency; never put their name
 7b. **Motion check (mandatory)**: `python3 SK/scripts/motion_check.py <out>.mp4` (it also lists every 2 s slice that is too calm: add a plan or a camera move there). Refuse and fix if it says REFUS: Dieuvit rejected a video with 58 % frozen moments (« c'est un PowerPoint »). Every plan needs continuous motion (camera drift, scrolling, waves, travelling, bars), not only objects that pop in on words. Key frames look fine even when the video is frozen: never judge motion on screenshots.
 8. **Deliver** on Telegram via Hermes (`hermes send --to "telegram:Dieuvit Haïdide" "MEDIA:<path>"`), MP4 is ~30 MB for 40 s. Publish nothing without Dieuvit's "go".
 
+## Vertical 9:16 (validated test on 2026-12-17, `examples/test-9x16/`)
+
+Same rules, same engine. Changes:
+- Page: `data-width="1080" data-height="1920"`, `html, body, #main, .grp, .ph` at 1080x1920 / width 1080px, both canvases `width="1080" height="1920"`, and `TC.W = 1080; TC.H = 1920;` before the first `drawBG`.
+- Text: 3 short lines allowed (2 to 4 words each), 90 to 116 px, top block from y 150 to about 500. Never wider than 960 px.
+- Layout: stack objects from top to bottom (cards 700x300 one under the other, icon left, label right). Cross only the icon and strike the label with a red line, so the word stays readable.
+- Camera: travelling mostly vertical (follow the card being said, then pull back). The screen-in-screen idea becomes a phone (rounded bezel, notch) that we dive into.
+- Bursts and orbits: use a tall ellipse (x radius about 0.6 of y radius).
+- Contact sheets: `TC_W=1080 TC_H=1920 TC_GW=360 TC_GH=640 bash SK/scripts/grid.sh ...`. `render.sh`, `mix.sh` and `motion_check.py` work unchanged.
+
 ## Engine API (`TC`)
 
 | Call | Use |
@@ -77,6 +88,7 @@ The look and motion are inspired by the Trois Coups agency; never put their name
 | `TC.sparks(x,y,t0,n,spread,down,seed)` | spark burst (closing cards: `down=true`, ticks: `false`) |
 | `TC.drawBG(t, {gx,gy,gi, arc:{a,head}, waves:{a,y}, smoke:{a,off}, particles})` | the single lit set |
 | `TC.ICO` | icons: check, x, play, zap, wave, bell, star, clock, user, heart, chart, msg |
+| `TC.W`, `TC.H` | frame size used by `drawBG` and `travel` (default 1920x1080; set 1080x1920 for 9:16) |
 | `TC.run(DUR, update, onFonts)` | HyperFrames timeline; `update(t)` must be a pure function of time |
 
 ## Version note

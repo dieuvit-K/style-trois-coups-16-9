@@ -1,4 +1,4 @@
-/* tc16-engine.js : moteur du style Trois Coups 16:9 (1920x1080, 60 i/s, HyperFrames).
+/* tc16-engine.js : moteur du style Trois Coups (16:9 1920x1080 par défaut, ou 9:16 avec TC.W = 1080; TC.H = 1920), 60 i/s, HyperFrames.
    Tout est une fonction pure du temps t : update(t) recalcule chaque image (rendu image par image sûr).
    Validé sur « Le Raconteur v3 » (2026-12-17). API dans SKILL.md. */
 (function(){
@@ -90,7 +90,7 @@ TC.travel = function(world, ph, o){
   let L = null;
   function lay(){
     const W = ph.offsetWidth, H = ph.offsetHeight, sz = (o.width||1600) / W;
-    const ox1 = 960 - W*sz/2, oy1 = (o.cy1||470) - (-110 + H/2)*sz;
+    const ox1 = (TC.W||1920)/2 - W*sz/2, oy1 = (o.cy1||470) - (-110 + H/2)*sz;
     if (o.layer) o.layer.style.transform = `translate(${-ox1/sz}px,${-oy1/sz}px) scale(${1/sz})`;
     const x0 = o.x0 != null ? o.x0 : 300, R = o.right || 1480, cy = o.cy || 520;
     const w0 = ph._words[0].s, kx = [[o.t0, x0]], ky = [[o.t0, cy - (-110 + w0.offsetTop + w0.offsetHeight/2)]];
@@ -124,21 +124,21 @@ const SPARK = [];
 // gerbe d'étincelles déterministe (cartes qui tombent : down=true ; coche, puce : down=false)
 TC.sparks = (x,y,t0,n,spread,down,seed) => { for (let k=0;k<n;k++){ const r = Math.sin(seed*91.7+k*12.9898)*43758.5453, u = r-Math.floor(r), r2 = Math.sin(seed*31.3+k*78.233)*12345.678, v = r2-Math.floor(r2);
   SPARK.push({x, y, t0: t0+u*0.15, vx:(u-.5)*spread, vy: down ? 120+260*v : -(120+260*v), g: down ? 520 : -30, life: 0.7+0.6*v, s: 1.5+2.5*u}); } };
-function arc(t, a, base, head){
-  cx.save(); cx.globalAlpha = a; const yAt = X => base - 150*Math.exp(-Math.pow((X-1150)/820,2));
-  cx.lineWidth = 2.2; cx.strokeStyle = 'rgba(95,105,230,0.45)'; cx.beginPath(); for (let X=-20;X<=1940;X+=10){ const Y=yAt(X); X<0?cx.moveTo(X,Y):cx.lineTo(X,Y);} cx.stroke();
+function arc(t, a, base, head, W){ W = W || 1920;
+  cx.save(); cx.globalAlpha = a; const yAt = X => base - 150*Math.exp(-Math.pow((X-W*0.6)/(W*0.43),2));
+  cx.lineWidth = 2.2; cx.strokeStyle = 'rgba(95,105,230,0.45)'; cx.beginPath(); for (let X=-20;X<=W+20;X+=10){ const Y=yAt(X); X<0?cx.moveTo(X,Y):cx.lineTo(X,Y);} cx.stroke();
   cx.globalCompositeOperation = 'lighter';
   for (let pass=0; pass<2; pass++){ cx.lineWidth = pass ? 3.2 : 34; cx.shadowBlur = pass ? 18 : 60; cx.shadowColor = 'rgba(120,120,255,0.9)';
     for (let k=0;k<40;k++){ const X0 = head-620+k*15.5, X1 = X0+16, q = Math.pow(k/40,1.6); cx.strokeStyle = pass ? `rgba(200,205,255,${q})` : `rgba(115,95,255,${q*0.42})`; cx.beginPath(); cx.moveTo(X0,yAt(X0)); cx.lineTo(X1,yAt(X1)); cx.stroke(); } }
   cx.restore();
 }
-function waves(t, a, cy){
+function waves(t, a, cy, W){ W = W || 1920;
   cx.save(); cx.globalAlpha = a; cx.globalCompositeOperation = 'lighter'; cx.setLineDash([2.5,3.5]); cx.lineWidth = 2.4;
   for (let k=0;k<30;k++){ const ph = k*.37, A = 34+22*Math.sin(k*1.7), lam = 900+140*Math.sin(k*.9), sp = .55+.08*(k%5);
     cx.strokeStyle = `rgba(${115+(k%3)*14},${105+(k%4)*10},255,${0.34+0.14*((k*7)%3)})`; cx.beginPath();
-    for (let X=-20;X<=1940;X+=8){ const Y = cy + A*Math.sin(2*Math.PI*X/lam+ph+t*sp*2.2) + 14*Math.sin(2*Math.PI*X/430-t*1.3+k); X<0?cx.moveTo(X,Y):cx.lineTo(X,Y); }
+    for (let X=-20;X<=W+20;X+=8){ const Y = cy + A*Math.sin(2*Math.PI*X/lam+ph+t*sp*2.2) + 14*Math.sin(2*Math.PI*X/430-t*1.3+k); X<0?cx.moveTo(X,Y):cx.lineTo(X,Y); }
     cx.stroke(); }
-  cx.setLineDash([]); glow(960, cy, 700, 'rgba(90,80,255,0.16)'); cx.restore();
+  cx.setLineDash([]); glow(W/2, cy, 700, 'rgba(90,80,255,0.16)'); cx.restore();
 }
 function smoke(t, a, off){
   cx.save(); cx.globalAlpha = a; cx.lineWidth = 3;
@@ -148,23 +148,24 @@ function smoke(t, a, off){
 }
 /* st = { gx, gy, gi : halo (position, intensité 0..1.2) ; arc:{a, base, head} ; waves:{a, y} ; smoke:{a, off} ; particles : alpha } */
 TC.drawBG = function(t, st){
+  const W = TC.W || 1920, H = TC.H || 1080, M = Math.max(W, H);
   cx.globalAlpha = 1; cx.globalCompositeOperation = 'source-over';
-  const g0 = cx.createLinearGradient(0,0,0,1080); g0.addColorStop(0,'#070914'); g0.addColorStop(1,'#0b0f22'); cx.fillStyle = g0; cx.fillRect(0,0,1920,1080);
+  const g0 = cx.createLinearGradient(0,0,0,H); g0.addColorStop(0,'#070914'); g0.addColorStop(1,'#0b0f22'); cx.fillStyle = g0; cx.fillRect(0,0,W,H);
   const gi = st.gi == null ? 1 : st.gi;
   glow(st.gx, st.gy, 900, `rgba(40,58,168,${0.58*gi})`); glow(st.gx, st.gy+30, 420, `rgba(60,84,210,${0.40*gi})`);
-  glow(260, 60, 900, 'rgba(36,44,112,0.36)'); glow(1760, 1000, 700, 'rgba(30,34,90,0.25)');
-  if (st.arc && st.arc.a > 0.003) arc(t, st.arc.a, st.arc.base || 990, st.arc.head);
-  if (st.waves && st.waves.a > 0.003) waves(t, st.waves.a, st.waves.y || 960);
+  glow(W*0.135, 60, 900, 'rgba(36,44,112,0.36)'); glow(W*0.917, H*0.926, 700, 'rgba(30,34,90,0.25)');
+  if (st.arc && st.arc.a > 0.003) arc(t, st.arc.a, st.arc.base || H*0.917, st.arc.head, W);
+  if (st.waves && st.waves.a > 0.003) waves(t, st.waves.a, st.waves.y || H*0.89, W);
   if (st.smoke && st.smoke.a > 0.003) smoke(t, st.smoke.a, st.smoke.off || 0);
   if (st.particles > 0.003){ cx.save(); cx.globalCompositeOperation = 'lighter';
-    for (let k=0;k<40;k++){ const sx = ((k*397.13)%1920), sp = 30 + (k*37)%60, y = 1120 - ((t*sp + k*211) % 1250), r = 2 + (k%4)*1.6, a = st.particles*(0.15 + 0.25*((k*7)%3)/2);
+    for (let k=0;k<40;k++){ const sx = ((k*397.13)%W), sp = 30 + (k*37)%60, y = H + 40 - ((t*sp + k*211) % (H + 170)), r = 2 + (k%4)*1.6, a = st.particles*(0.15 + 0.25*((k*7)%3)/2);
       glow(sx + 30*Math.sin(t*0.5+k), y, r*6, `rgba(170,185,255,${a})`); } cx.restore(); }
   cx.save(); cx.globalCompositeOperation = 'lighter';
   for (const p of SPARK){ const dt = t - p.t0; if (dt < 0 || dt > p.life) continue; const a = 1 - dt/p.life;
     const x = p.x + p.vx*dt, y = p.y + p.vy*dt + 0.5*p.g*dt*dt;
     glow(x, y, p.s*5, `rgba(220,228,255,${0.9*a})`); cx.fillStyle = `rgba(255,255,255,${a})`; cx.fillRect(x-p.s/2, y-p.s*2, p.s, p.s*4); }
   cx.restore();
-  const v = cx.createRadialGradient(960,540,520,960,540,1250); v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(1,'rgba(0,0,10,0.55)'); cx.fillStyle = v; cx.fillRect(0,0,1920,1080);
+  const v = cx.createRadialGradient(W/2,H/2,M*0.27,W/2,H/2,M*0.65); v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(1,'rgba(0,0,10,0.55)'); cx.fillStyle = v; cx.fillRect(0,0,W,H);
 };
 
 /* ---- icônes ---- */
