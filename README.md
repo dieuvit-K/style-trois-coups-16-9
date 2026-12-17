@@ -11,7 +11,7 @@ Le style en bref :
 - une nappe musicale douce, avec un petit bruit sec pour chaque action à l'écran ;
 - une fin avec photo de profil, coupée 1 à 2 s après la dernière phrase.
 
-Version 2 (17 décembre 2026) : refaite à partir d'une analyse image par image et d'une analyse Gemini de la vidéo de référence de 2 min 04 : 3 états de décor (soie noire, lavande, bleu roi) reliés par des raccords, téléphone et ordinateur 3D, photos noir et blanc ou teintées bleu, texte tapé, compteur à rouleaux, interrupteurs, ondes, musique groove 92 BPM générée, un bruit par action.
+Validé sur une vidéo réelle (« Le Raconteur », 40 s) le 17 décembre 2026.
 
 > Ce n'est pas un produit de l'agence Trois Coups. On reprend une façon d'animer, jamais leur nom, leur logo, leurs textes ni leurs images.
 
@@ -32,9 +32,7 @@ Ensuite, il suffit de demander à Claude Code « une vidéo Trois Coups 16:9 sur
 ## Contenu
 
 - `SKILL.md` : les 10 règles du style, la méthode pas à pas, l'API du moteur, les pièges connus.
-- `template/` : projet de départ (démo de 22 s de tous les gestes, moteur `tc16-engine.js`, styles `tc16.css`, feuille de sons). Ajouter 3 vraies photos `photo1.jpg` à `photo3.jpg` dans `template/assets/img/` (non fournies pour raison de licence).
-- `references/analyse-reference-gemini.md` : analyse complète de la vidéo de référence.
-- `scripts/groove.py` : la musique de fond (92 BPM).
+- `template/` : projet de départ (démo de 15 s, moteur `tc16-engine.js`, feuille de sons).
 - `examples/raconteur-v3/` : la vidéo validée (scènes, sons, texte).
 - `scripts/` : voix, mixage, captures de contrôle, rendu.
 

@@ -7,11 +7,11 @@ Sorties : voix/voix.wav (consigne coupée, pauses entre phrases), voix/times.jso
 déjà décalées de --offset = départ de la voix dans la vidéo), voix/mots.json (Whisper brut).
 Une seule requête TTS pour tout le texte (quota gratuit : ~10 par jour). --audio réutilise un brut existant."""
 import argparse, difflib, json, os, re, subprocess, sys, unicodedata
-TTS = os.path.expanduser(os.environ.get("TC_TTS", os.path.join(os.path.dirname(os.path.abspath(__file__)), "tts.py")))
+TTS = os.path.expanduser(os.environ.get("TC_TTS", os.path.join(os.path.dirname(os.path.abspath(__file__)), "tts.py")))  # script Gemini TTS : python tts.py <texte> <sortie.wav> <voix>
 ap = argparse.ArgumentParser()
 ap.add_argument("--script", required=True); ap.add_argument("--out", required=True)
 ap.add_argument("--voice", default="Achernar"); ap.add_argument("--style", default="Lis doucement, d'une voix calme, posée et chaleureuse")
-ap.add_argument("--pause", type=float, default=0.35); ap.add_argument("--offset", type=float, default=0.5)
+ap.add_argument("--pause", type=float, default=0.45); ap.add_argument("--offset", type=float, default=0.5)
 ap.add_argument("--audio"); a = ap.parse_args()
 os.makedirs(a.out, exist_ok=True)
 raw = a.audio or os.path.join(a.out, "voix-brute.wav")
