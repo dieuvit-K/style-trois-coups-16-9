@@ -11,7 +11,9 @@ Le style en bref :
 - une nappe musicale douce, avec un petit bruit sec pour chaque action à l'écran ;
 - une fin avec photo de profil, coupée 1 à 2 s après la dernière phrase.
 
-Validé sur une vidéo réelle (« Le Raconteur », 40 s) le 17 décembre 2026.
+Validé sur une vidéo réelle (« Le Raconteur », 40 s) le 17 décembre 2026, puis sur les 30 premières secondes de « Le pouvoir du motion design » (version 1.1).
+
+Règle d'or : le skill donne des règles, pas des scènes. Chaque texte a ses propres images, qui montrent ce que dit la voix, avec 2 à 3 plans toutes les 5 secondes.
 
 > Ce n'est pas un produit de l'agence Trois Coups. On reprend une façon d'animer, jamais leur nom, leur logo, leurs textes ni leurs images.
 
@@ -31,9 +33,10 @@ Ensuite, il suffit de demander à Claude Code « une vidéo Trois Coups 16:9 sur
 
 ## Contenu
 
-- `SKILL.md` : les 10 règles du style, la méthode pas à pas, l'API du moteur, les pièges connus.
+- `SKILL.md` : les 12 règles du style, la méthode pas à pas, l'API du moteur, les pièges connus.
 - `template/` : projet de départ (démo de 15 s, moteur `tc16-engine.js`, feuille de sons).
 - `examples/raconteur-v3/` : la vidéo validée (scènes, sons, texte).
+- `examples/pouvoir-30s/` : 30 s construites phrase par phrase (écran dans l'écran, croix, éclosion, mots, formes, chiffres, image dessinée, clap barré, orbe).
 - `scripts/` : voix, mixage, captures de contrôle, rendu.
 
 ## Licences des fichiers tiers

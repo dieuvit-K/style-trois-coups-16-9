@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- « Le pouvoir du motion design » · 30 premières secondes · style Trois Coups 16:9 (V1) · scènes neuves · 2026-12-17 -->
+<style>
+@font-face { font-family: 'InterV'; src: url('assets/fonts/Inter.ttf') format('truetype'); font-weight: 100 900; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #05070f; }
+#main { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: 'InterV', sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+canvas { position: absolute; left: 0; top: 0; }
+.grp { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+.abs { position: absolute; }
+.ph { position: absolute; left: 0; width: 1920px; text-align: center; font-weight: 560; white-space: nowrap; }
+.ln { display: block; }
+.w { display: inline-block; position: relative; opacity: 0; }
+.cap { padding: 0 .26em; border-radius: .5em; background: rgba(120,135,255,.15); box-shadow: 0 0 40px rgba(110,125,255,.35), inset 0 0 0 2px rgba(170,180,255,.25); }
+.ul { position: absolute; left: 3%; right: 3%; bottom: -.02em; height: .07em; border-radius: .04em; background: #9fb0ff; box-shadow: 0 0 14px rgba(140,160,255,.8); transform: scaleX(0); transform-origin: 0 50%; }
+.glass { background: linear-gradient(180deg, rgba(150,160,235,.14), rgba(60,68,140,.07)); border: 1.5px solid rgba(255,255,255,.13); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.09), 0 30px 70px rgba(0,0,0,.45); }
+.orb { position: absolute; left: 0; top: 0; width: 440px; height: 440px; margin: -220px 0 0 -220px; border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle,#fff 0%,#fff 16%,rgba(232,236,255,.62) 34%,rgba(170,185,255,.18) 55%,rgba(160,175,255,0) 72%); }
+/* écran */
+#scr { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+#inner { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0; }
+#bezel { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; border-radius: 44px; pointer-events: none;
+  box-shadow: 0 0 0 22px rgba(30,36,80,.92), 0 0 0 25px rgba(170,180,255,.35), 0 0 120px 30px rgba(70,90,230,.35), 0 60px 120px rgba(0,0,0,.6); }
+/* 1 : écran vide */
+.brk { position: absolute; width: 190px; height: 190px; border-color: rgba(230,235,255,.7); border-style: solid; border-width: 0; }
+#rec { position: absolute; left: 150px; top: 110px; font-size: 76px; font-weight: 650; letter-spacing: 2px; display: flex; align-items: center; gap: 26px; }
+#recdot { width: 58px; height: 58px; border-radius: 50%; background: #ff4d63; box-shadow: 0 0 30px #ff4d63; }
+#recx { position: absolute; left: -16px; right: -16px; top: 50%; height: 10px; margin-top: -5px; border-radius: 5px; background: #fff; box-shadow: 0 0 18px #fff; transform: scaleX(0); transform-origin: 0 50%; }
+#tc { position: absolute; right: 150px; top: 116px; font-size: 68px; font-weight: 560; font-variant-numeric: tabular-nums; color: rgba(255,255,255,.85); }
+#scan { position: absolute; left: 0; width: 1920px; height: 220px; background: linear-gradient(180deg, rgba(140,160,255,0), rgba(140,160,255,.10), rgba(140,160,255,0)); }
+#nofilm { position: absolute; left: 960px; top: 560px; height: 190px; padding: 0 70px; border-radius: 95px; display: flex; align-items: center; gap: 36px; font-size: 96px; font-weight: 620; white-space: nowrap; opacity: 0; }
+/* 2 : cartes barrées */
+.ic { position: absolute; width: 400px; height: 460px; border-radius: 36px; }
+.ic .ico { position: absolute; left: 0; right: 0; top: 70px; display: flex; justify-content: center; }
+.ic .lab { position: absolute; left: 0; right: 0; top: 330px; text-align: center; font-size: 56px; font-weight: 580; }
+.xs { position: absolute; left: -30px; top: -30px; overflow: visible; }
+.xs path { fill: none; stroke: #ff5468; stroke-width: 22; stroke-linecap: round; filter: drop-shadow(0 0 14px rgba(255,80,100,.85)); }
+/* 3 : tout prend vie */
+.ring { position: absolute; left: 960px; top: 560px; width: 200px; height: 200px; margin: -100px 0 0 -100px; border-radius: 50%; border: 4px solid rgba(190,200,255,.9); box-shadow: 0 0 30px rgba(140,160,255,.8), inset 0 0 30px rgba(140,160,255,.5); opacity: 0; }
+.pt { position: absolute; left: 0; top: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 12px 3px rgba(170,185,255,.9); }
+.shp { position: absolute; left: 0; top: 0; }
+#rays { position: absolute; left: 960px; top: 560px; width: 2400px; height: 2400px; margin: -1200px 0 0 -1200px; border-radius: 50%; opacity: 0;
+  background: repeating-conic-gradient(from 0deg, rgba(150,165,255,.16) 0deg 3deg, rgba(150,165,255,0) 3deg 15deg);
+  -webkit-mask-image: radial-gradient(circle, #000 5%, rgba(0,0,0,0) 60%); mask-image: radial-gradient(circle, #000 5%, rgba(0,0,0,0) 60%); }
+#core { position: absolute; left: 960px; top: 560px; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; background: #fff; box-shadow: 0 0 40px 16px rgba(190,200,255,.9); opacity: 0; }
+/* 4 : quatre zones */
+.zone { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+.zbg { position: absolute; inset: 0; border-radius: 60px; background: linear-gradient(180deg, rgba(40,52,140,.55), rgba(12,16,44,.75)); border: 5px solid rgba(170,180,255,.45); box-shadow: 0 0 80px rgba(90,110,255,.35); opacity: 0; }
+.ed { position: absolute; left: 360px; top: 370px; width: 1200px; height: 470px; border-radius: 40px; }
+.ed .bar { position: absolute; left: 36px; top: 30px; display: flex; gap: 16px; }
+.ed .bar i { width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,.25); }
+.ed .tx { position: absolute; left: 70px; font-size: 76px; font-weight: 600; letter-spacing: -2px; white-space: nowrap; }
+.caret { display: inline-block; width: 7px; height: 80px; margin-left: 6px; vertical-align: -12px; background: #a8b4ff; box-shadow: 0 0 12px #a8b4ff; }
+.wch { position: absolute; left: 0; top: 0; height: 92px; padding: 0 38px; border-radius: 46px; display: flex; align-items: center; font-size: 46px; font-weight: 560; white-space: nowrap; opacity: 0; }
+.cnt { position: absolute; left: 120px; width: 1000px; text-align: center; top: 400px; font-size: 250px; font-weight: 700; letter-spacing: -8px; font-variant-numeric: tabular-nums; }
+.cntl { position: absolute; left: 120px; width: 1000px; text-align: center; top: 710px; font-size: 64px; font-weight: 560; color: rgba(200,208,255,.8); }
+.chart { position: absolute; left: 1150px; top: 380px; width: 620px; height: 520px; border-radius: 36px; }
+.bar7 { position: absolute; bottom: 50px; width: 52px; border-radius: 14px 14px 6px 6px; background: linear-gradient(180deg,#b4beff,#4a66f5); box-shadow: 0 0 22px rgba(100,130,255,.7); transform-origin: 50% 100%; }
+.pct { position: absolute; right: 40px; top: 30px; font-size: 50px; font-weight: 650; color: #a8b4ff; font-variant-numeric: tabular-nums; }
+/* 5 : clap */
+#clapC { position: absolute; left: 750px; top: 440px; width: 420px; height: 420px; border-radius: 50%; }
+#qb { position: absolute; left: 1135px; top: 395px; width: 170px; height: 170px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #9fb0ff, #3a4fd6 75%); box-shadow: 0 0 60px rgba(120,140,255,.9); font-size: 120px; font-weight: 700; text-align: center; line-height: 170px; transform: scale(0); }
+/* 7 : retour à l'écran */
+.mini { position: absolute; width: 384px; height: 216px; border-radius: 26px; overflow: hidden; opacity: 0; }
+.mini .zw { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform: scale(.2); transform-origin: 0 0; }
+.mlab { position: absolute; width: 384px; text-align: center; font-size: 34px; font-weight: 580; opacity: 0; }
+#player { position: absolute; left: 480px; top: 920px; width: 960px; height: 64px; opacity: 0; }
+#pfill { position: absolute; left: 0; top: 0; height: 100%; border-radius: 4px; background: linear-gradient(90deg,#4a66f5,#9fb0ff); box-shadow: 0 0 14px rgba(100,130,255,.9); }
+#pulse { position: absolute; left: 960px; top: 600px; width: 960px; height: 540px; margin: -270px 0 0 -480px; border-radius: 30px; border: 5px solid rgba(190,200,255,.95); box-shadow: 0 0 60px rgba(140,160,255,.9); opacity: 0; }
+#fade { position: absolute; inset: 0; background: #000; opacity: 0; }
+</style>
+<script src="assets/lib/gsap.min.js"></script>
+<script src="assets/lib/tc16-engine.js"></script>
+<script src="assets/times.js"></script>
+</head>
+<body>
+<div id="main" data-composition-id="main" data-width="1920" data-height="1080" data-duration="32.2">
+  <audio src="assets/mix.wav"></audio>
+  <canvas id="bgo" width="1920" height="1080"></canvas>
+  <div id="cam" class="grp">
+  <div id="outer" class="grp"></div>
+  <div id="scr">
+    <div id="inner">
+      <canvas id="bgi" width="1920" height="1080"></canvas>
+      <div id="G1" class="grp"><div id="scan"></div>
+        <div class="brk" style="left:110px;top:90px;border-left-width:9px;border-top-width:9px"></div>
+        <div class="brk" style="right:110px;top:90px;border-right-width:9px;border-top-width:9px"></div>
+        <div class="brk" style="left:110px;bottom:90px;border-left-width:9px;border-bottom-width:9px"></div>
+        <div class="brk" style="right:110px;bottom:90px;border-right-width:9px;border-bottom-width:9px"></div>
+        <div class="abs" style="left:900px;top:500px;width:120px;height:120px"><div class="abs" style="left:56px;top:0;width:8px;height:120px;background:rgba(230,235,255,.5)"></div><div class="abs" style="left:0;top:56px;width:120px;height:8px;background:rgba(230,235,255,.5)"></div></div>
+        <div id="rec"><div id="recdot"></div><span>REC</span><div id="recx"></div></div>
+        <div id="tc">00:00:00</div>
+        <div id="nofilm" class="glass"></div>
+      </div>
+      <div id="G2" class="grp"><div id="rowA" class="abs" style="left:0;top:0;width:1920px;height:1080px;transform-origin:960px 640px"></div></div>
+      <div id="G3" class="grp"><div id="rays"></div></div>
+      <div id="GZ" class="grp"></div>
+      <div id="G5" class="grp"><div id="clapC" class="glass"></div><div id="qb">?</div></div>
+      <div id="G6" class="grp"><div id="orbA" class="orb"></div></div>
+    </div>
+    <div id="bezel"></div>
+  </div>
+  </div>
+  <div id="top" class="grp"></div>
+  <div id="fade"></div>
+</div>
+<script>
+(function(){
+const {$, el, show, prog, lerp, clamp, E, curve, fx, phrase, phExit, ICO} = TC;
+const DUR = 32.2;
+const vis = (g, o) => { g.style.display = o > 0.003 ? '' : 'none'; return show(g, o); };
+const rnd = (k, s) => { const r = Math.sin(k*127.1 + (s||0)*311.7)*43758.5453; return r - Math.floor(r); };
+const sv = (w, d, sw) => `<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="${sw||1.6}" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const IC = {
+  cam: s => sv(s,'<rect x="2.5" y="7" width="13" height="10" rx="2"/><path d="M15.5 10.5l6-3.5v10l-6-3.5"/>'),
+  user: s => sv(s,'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'),
+  decor: s => sv(s,'<path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9.5 21v-6h5v6M8 11h2M14 11h2"/>'),
+};
+// croix rouge dessinée en deux traits
+const CROSS = (parent, w, h) => { const s = document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('class','xs'); s.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  s.setAttribute('width', w); s.setAttribute('height', h);
+  s.innerHTML = `<path pathLength="1" d="M${w*.16} ${h*.16} L${w*.84} ${h*.84}"/><path pathLength="1" d="M${w*.84} ${h*.16} L${w*.16} ${h*.84}"/>`;
+  parent.appendChild(s); return s; };
+const drawCross = (s, t, t0) => { const [a, b] = s.querySelectorAll('path');
+  for (const [p, d] of [[a, prog(t,t0,t0+0.2,E.o3)], [b, prog(t,t0+0.13,t0+0.33,E.o3)]]){ p.style.strokeDasharray = '1 1'; p.style.strokeDashoffset = 1 - d; p.style.opacity = d > 0 ? 1 : 0; } };
+
+const inner = $('#inner'), bezel = $('#bezel'), outer = $('#outer'), top = $('#top');
+const bgi = $('#bgi'), bgo = $('#bgo');
+
+/* ======== heures de la voix ======== */
+const P1 = [T(0,'vous'),T(0,'regarder'),T(0,'une'),T(0,'video'),T(0,'rien'),T(0,'na'),T(0,'ete'),T(0,'filme')];
+const XT = [T(1,'camera'), T(1,'dacteur'), T(1,'decor')];
+const tTout = T(2,'tout');
+const tIm = T(3,'images'), tCons = T(3,'construisent'), tDis = T(3,'disparaissent');
+const tFil = T(4,'filmer'), tScene = T(4,'scene');
+const tMot = T(5,'motion');
+const tPui = T(6,'puissance');
+
+/* ================= écran : vu de l'extérieur, on plonge dedans, et on en ressort à la fin ================= */
+const ry1 = curve([[0,-34],[1.3,-12],[2.7,6]]), rx1 = curve([[0,14],[2.7,-3]]);
+function screenK(t){
+  let k = 0.56*(1 + 0.05*prog(t,0,4.8)), cy = 650;
+  const dive = prog(t,4.8,5.4,E.ioq); k = lerp(k, 1, dive); cy = lerp(cy, 540, dive);
+  const back = prog(t,25.9,26.6,E.ioq); k = lerp(k, 0.5*(1 + 0.05*prog(t,26.6,31.7)), back); cy = lerp(cy, 600, back);
+  return {k, cy, dive, back};
+}
+
+/* ================= 1 · « rien n'a été filmé » (0 → 5,4) ================= */
+const pA1 = phrase(top, 'Vous regardez une *vidéo* | où rien n\'a été _filmé_.', [P1[0],P1[1],P1[2],P1[3],T(0,'dans'),P1[4],P1[5],P1[6],P1[7]], {y:56, fs:88});
+$('#nofilm').innerHTML = `<span style="color:#ff6b7c">0</span><span>image filmée</span>`;
+const BRK = [...document.querySelectorAll('#G1 .brk')];
+function g1(t){
+  if (!vis($('#G1'), 1 - prog(t,5.1,5.45))) return;
+  $('#scan').style.top = (((t*420) % 1500) - 260) + 'px';
+  const off = prog(t,P1[4],P1[4]+0.3);                       // « rien » : l'enregistrement s'éteint
+  const dot = $('#recdot');
+  dot.style.background = `rgb(${Math.round(lerp(255,90,off))},${Math.round(lerp(77,95,off))},${Math.round(lerp(99,130,off))})`;
+  dot.style.boxShadow = `0 0 ${30*(1-off)}px #ff4d63`;
+  dot.style.opacity = off >= 1 ? 1 : (Math.sin(t*7) > 0 ? 1 : 0.45);
+  $('#recx').style.transform = `scaleX(${prog(t,P1[4]+0.05,P1[4]+0.35,E.o3)})`;
+  $('#tc').style.opacity = 0.55 + 0.45*Math.abs(Math.sin(t*2.2));
+  $('#tc').style.color = off > 0.5 ? '#ff8c99' : 'rgba(255,255,255,.85)';
+  BRK.forEach((b,k) => { const d = 12*Math.sin(t*2 + k); b.style.transform = `translate(${(k%2?-1:1)*d}px,${(k<2?1:-1)*d}px)`; });
+  const nf = prog(t,P1[7]-0.05,P1[7]+0.3,E.back), nfe = 1 - prog(t,4.75,5.0), N = $('#nofilm');
+  N.style.opacity = clamp(nf,0,1)*nfe;
+  N.style.transform = `translate(-50%,-50%) scale(${lerp(0.7,1,clamp(nf,0,1.2))})`;
+  N.style.filter = nf < 0.98 ? `blur(${10*(1-clamp(nf,0,1))}px)` : 'none';
+}
+
+/* ================= 2 · « pas de caméra, pas d'acteur, pas de décor » (5,3 → 9,3) ================= */
+const rowA = $('#rowA');
+const AIC = [['cam','Caméra'],['user','Acteur'],['decor','Décor']];
+const cards2 = AIC.map((a,k) => { const c = el('div','ic glass',rowA,`left:${960+(k-1)*470-200}px;top:410px`,`<div class="ico">${IC[a[0]](210)}</div><div class="lab">${a[1]}</div>`); c._x = CROSS(c, 460, 520); return c; });
+const pA2 = phrase($('#G2'), 'Pas de *caméra*, pas d\'acteur, | pas de *décor*.', [T(1,'pas'),T(1,'de'),T(1,'camera'),T(1,'pas',2),T(1,'dacteur'),T(1,'pas',3),T(1,'de',2),T(1,'decor')], {y:90, fs:96});
+XT.forEach((t0,k) => TC.sparks(960+(k-1)*470, 640, t0+0.1, 12, 420, false, 3+k));
+TC.sparks(960, 880, 8.75, 18, 900, true, 11);
+const camX2 = curve([[5.3,560],[XT[0]+0.15,500],[XT[1]+0.15,0],[XT[2]+0.15,-500],[8.15,-470],[8.6,0]]);
+const camS2 = curve([[5.3,1.22],[8.15,1.22],[8.6,0.98]]);
+function g2(t){
+  if (!vis($('#G2'), prog(t,5.25,5.5) * (1 - prog(t,9.05,9.3)))) return;
+  const fall = prog(t,8.6,9.2,E.i2);
+  rowA.style.transform = `translate(${camX2(t)}px,0px) scale(${camS2(t)}) perspective(1600px) rotateY(${4*Math.sin(t*0.8) + 0.012*camX2(t)}deg) rotateX(${6 - 3*prog(t,5.3,8.5)}deg)`;
+  cards2.forEach((c,k) => {
+    const a = prog(t, XT[k]-0.5, XT[k]-0.1, E.expo);
+    const hit = prog(t, XT[k]+0.02, XT[k]+0.4);
+    const kick = Math.exp(-Math.pow((t-XT[k]-0.12)/0.07,2));
+    c.style.opacity = a * lerp(1, 0.6, hit) * (1 - fall);
+    c.style.transform = `translate(${lerp(140*(k-1)+80, 0, a) + 10*kick}px, ${lerp(60,0,a) + 6*Math.sin(t*1.3+k*2) + 380*fall}px) perspective(1200px) rotateY(${lerp(-35,0,a)}deg) rotate(${(k-1)*10*fall}deg) scale(${lerp(0.85,1,a) - 0.04*hit})`;
+    c.style.filter = a < 0.98 ? `blur(${14*(1-a)}px)` : (hit > 0.01 ? `saturate(${1-0.6*hit})` : 'none');
+    const hot = Math.max(0, 1 - Math.abs(t - XT[k])*2.5);
+    c.style.boxShadow = `0 0 ${70*hot}px rgba(110,130,255,${.75*hot}), inset 0 1.5px 0 rgba(255,255,255,.09), 0 30px 70px rgba(0,0,0,.45)`;
+    drawCross(c._x, t, XT[k]+0.02);
+  });
+  phExit(pA2, t, 8.7);
+}
+
+/* ================= 3 · « et pourtant, tout prend vie » (9,0 → 12,0) ================= */
+const G3 = $('#G3');
+const rings = [0,1,2].map(() => el('div','ring',G3));
+const core = el('div','',G3); core.id = 'core';
+const PTS = []; for (let k=0;k<80;k++){ const s = 4 + 9*rnd(k,1); PTS.push({d: el('div','pt',G3,`width:${s}px;height:${s}px;margin:${-s/2}px 0 0 ${-s/2}px`), a: rnd(k,2)*Math.PI*2, v: 380 + 760*rnd(k,3), ph: rnd(k,4)*6}); }
+const SHP_SVG = [
+  '<svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="46" fill="url(#gA)"/></svg>',
+  '<svg width="120" height="120" viewBox="0 0 120 120"><rect x="18" y="18" width="84" height="84" rx="18" fill="none" stroke="#b4beff" stroke-width="9"/></svg>',
+  '<svg width="120" height="120" viewBox="0 0 120 120"><path d="M60 14L108 100H12z" fill="url(#gB)"/></svg>',
+  '<svg width="120" height="120" viewBox="0 0 120 120"><path d="M60 16v88M16 60h88" stroke="#e6e9ff" stroke-width="12" stroke-linecap="round"/></svg>',
+  '<svg width="120" height="120" viewBox="0 0 120 120"><circle cx="60" cy="60" r="42" fill="none" stroke="#9b6cff" stroke-width="9" stroke-dasharray="12 10"/></svg>',
+];
+document.body.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b4beff"/><stop offset="1" stop-color="#4a66f5"/></linearGradient><linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c39bff"/><stop offset="1" stop-color="#5b3fd1"/></linearGradient><linearGradient id="gS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c7ceff"/><stop offset=".5" stop-color="#6d7dff"/><stop offset="1" stop-color="#9b6cff"/></linearGradient><linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2470"/><stop offset="1" stop-color="#5468e0"/></linearGradient></defs></svg>');
+const SH3 = []; for (let k=0;k<14;k++){ const a = -Math.PI/2 + k*(Math.PI*2/14) + 0.2*rnd(k,7); SH3.push({d: el('div','shp',G3,'',SHP_SVG[k%5]), a, rx: 720 + 110*rnd(k,8), ry: 380 + 70*rnd(k,9), sz: 0.7 + 0.6*rnd(k,10), ph: rnd(k,11)*6}); }
+const pA3 = phrase(G3, 'Et pourtant, | tout prend *vie* sous vos yeux.', [T(2,'et'),T(2,'pourtant'),T(2,'tout'),T(2,'prend'),T(2,'vie'),T(2,'sous'),T(2,'vos'),T(2,'yeux')], {y:420, fs:112});
+function g3(t){
+  if (!vis(G3, prog(t,9.0,9.2) * (1 - prog(t,11.75,12.0)))) return;
+  const zo = prog(t,11.5,12.0,E.i2);                         // transition : on traverse vers le plan suivant
+  G3.style.transformOrigin = '960px 560px'; G3.style.transform = `scale(${1 + 1.6*zo + 0.04*prog(t,9,11.5)})`;
+  fx(G3, 'G3', 0, 22*zo);
+  const b = t - tTout;                                       // b > 0 : l'éclosion
+  const pre = prog(t,9.1,9.4) * (b < 0 ? 1 : 1 - prog(t,tTout,tTout+0.25));
+  core.style.opacity = pre; core.style.transform = `scale(${1 + 0.35*Math.sin(t*9)})`;
+  rings.forEach((r,k) => { const p = prog(t, tTout + k*0.16, tTout + k*0.16 + 1.3, E.o3);
+    r.style.opacity = p > 0 && p < 1 ? (1-p) : 0; r.style.transform = `scale(${0.2 + 9*p})`; });
+  $('#rays').style.opacity = 0.9*prog(t,tTout,tTout+0.5); $('#rays').style.transform = `rotate(${t*9}deg)`;
+  PTS.forEach(p => { if (b <= 0){ const c = prog(t, 9.15, tTout, E.i2), r = p.v*1.1*(1 - c) + 30;
+      if (t < 9.15){ p.d.style.opacity = 0; return; }
+      p.d.style.opacity = 0.7*prog(t,9.15,9.4)*(0.5 + 0.5*Math.abs(Math.sin(t*3+p.ph)));
+      p.d.style.transform = `translate(${960 + r*Math.cos(p.a + 1.2*c)}px,${560 + 0.62*r*Math.sin(p.a + 1.2*c)}px)`; return; }
+    const r = p.v*(1 - Math.exp(-b*1.6)) + 40*b, x = 960 + r*Math.cos(p.a) + 20*Math.sin(t*1.4+p.ph), y = 560 + 0.62*r*Math.sin(p.a) + 20*Math.cos(t*1.2+p.ph);
+    p.d.style.opacity = prog(b,0,0.1) * (0.45 + 0.45*Math.abs(Math.sin(t*2.3+p.ph)));
+    p.d.style.transform = `translate(${x}px,${y}px)`; });
+  SH3.forEach((s,k) => { const d = b - 0.04*k; if (d <= 0){ s.d.style.opacity = 0; return; }
+    const p = 1 - Math.exp(-d*2.6), a = s.a + 0.08*t;
+    const x = 960 + p*s.rx*Math.cos(a) - 60, y = 560 + p*s.ry*Math.sin(a) - 60 + 14*Math.sin(t*1.6+s.ph);
+    s.d.style.opacity = prog(d,0,0.15)*0.95;
+    s.d.style.transform = `translate(${x}px,${y}px) rotate(${(k%2?-1:1)*(t*60 + 90*p)}deg) scale(${s.sz*(0.3 + 0.7*p)})`;
+    s.d.style.filter = p < 0.85 ? `blur(${8*(1-p/0.85)}px)` : 'none'; });
+}
+
+/* ================= 4 · mots, formes, chiffres, images (11,7 → 19,3) ================= */
+const GZ = $('#GZ');
+// formes : rayon d'une forme dans la direction a (pour fondre une forme dans l'autre)
+function polyR(verts, a){ const dx = Math.cos(a), dy = Math.sin(a); let best = 1e9;
+  for (let i=0;i<verts.length;i++){ const [x1,y1] = verts[i], [x2,y2] = verts[(i+1)%verts.length], ex = x2-x1, ey = y2-y1, den = dx*ey - dy*ex;
+    if (Math.abs(den) < 1e-9) continue; const s = (x1*ey - y1*ex)/den, u = (x1*dy - y1*dx)/den; if (s > 0 && u >= -1e-6 && u <= 1+1e-6) best = Math.min(best, s); }
+  return best; }
+const reg = (n, R, rot) => Array.from({length:n}, (_,k) => [R*Math.cos(rot + k*2*Math.PI/n), R*Math.sin(rot + k*2*Math.PI/n)]);
+const STAR = Array.from({length:10},(_,k)=>{const r = k%2?0.58:1.38, q = -Math.PI/2 + k*Math.PI/5; return [r*Math.cos(q), r*Math.sin(q)];});
+const SQ = reg(4,1.22,Math.PI/4), TRI = reg(3,1.45,-Math.PI/2), HEX = reg(6,1.12,0);
+const SHAPES = [ a => 1, a => polyR(SQ,a), a => polyR(TRI,a), a => polyR(STAR,a), a => polyR(HEX,a) ];
+function shapePath(i, j, p, R, cx, cy, rot){ let d = ''; for (let k=0;k<=180;k++){ const a = k/180*Math.PI*2, r = R*lerp(SHAPES[i](a - rot), SHAPES[j](a - rot), p);
+  d += (k?'L':'M') + (cx + r*Math.cos(a)).toFixed(1) + ' ' + (cy + r*Math.sin(a)).toFixed(1); } return d + 'Z'; }
+const MK = [13.48, 13.84, 14.2, 14.56];                      // changements de forme, puis toutes les 0,6 s
+function shapeAt(u, off){ u -= off; let idx = 0, start = MK[0];
+  if (u < MK[0]) return [0,0,0];
+  for (let k=0;k<MK.length;k++) if (u >= MK[k]){ idx = k; start = MK[k]; }
+  if (u >= MK[3] + 0.6){ const n = Math.floor((u - MK[3])/0.6); idx = 3 + n; start = MK[3] + n*0.6; }
+  return [idx % 5, (idx+1) % 5, prog(u, start, start + 0.3, E.io3)]; }
+// image : se dessine trait par trait, puis disparaît
+const IMG_SVG = `<svg viewBox="0 0 1000 560" width="1000" height="560" style="overflow:visible">
+ <defs><clipPath id="ck"><rect x="0" y="0" width="1000" height="560" rx="30"/></clipPath></defs>
+ <g clip-path="url(#ck)"><rect class="ig fsky" x="0" y="0" width="1000" height="560" fill="url(#gSky)"/>
+ <circle class="ig sun" cx="720" cy="230" r="74" fill="#ffd98a" stroke="#ffe9b8" stroke-width="5" pathLength="1"/>
+ <path class="ig m1" d="M-20 560 L250 230 L520 560Z" fill="#2a3590" stroke="#c9d1ff" stroke-width="5" pathLength="1" stroke-linejoin="round"/>
+ <path class="ig m2" d="M300 560 L610 180 L940 560Z" fill="#3a4bc0" stroke="#c9d1ff" stroke-width="5" pathLength="1" stroke-linejoin="round"/>
+ <path class="ig gr" d="M-10 470 Q250 420 500 470 T1010 460 V580 H-10Z" fill="#141a52" stroke="#c9d1ff" stroke-width="5" pathLength="1"/>
+ <path class="ig ln0" d="M160 140 q22 -22 44 0 q22 -22 44 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" pathLength="1"/>
+ <path class="ig ln0" d="M290 100 q16 -16 32 0 q16 -16 32 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" pathLength="1"/></g>
+ <rect class="ig ln0" x="0" y="0" width="1000" height="560" rx="30" fill="none" stroke="#9fb0ff" stroke-width="7" pathLength="1"/></svg>`;
+const WCH = [['idée',175,430],['message',1745,450],['histoire',180,770],['émotion',1740,770],['clic',650,955],['partage',1270,955]];
+const BARH = [0.34,0.5,0.42,0.66,0.58,0.8,1];
+function makeZone(kind, parent, withPh){
+  const z = el('div','zone',parent); const bg = el('div','zbg',z); const o = {el: z, bg, kind};
+  if (kind === 0){
+    o.ed = el('div','ed glass',z,'','<div class="bar"><i></i><i></i><i></i></div>');
+    o.l1 = el('div','tx',o.ed,'top:120px'); o.l2 = el('div','tx',o.ed,'top:250px;color:#a8b4ff');
+    o.ch = WCH.map(w => { const c = el('div','wch glass',z,'',w[0]); c._x = w[1]; c._y = w[2]; return c; });
+    if (withPh) phrase(z, 'Des *mots* apparaissent,', [T(3,'des'),T(3,'mots'),T(3,'apparaissent')], {y:120, fs:110});
+  }
+  if (kind === 1){
+    z.insertAdjacentHTML('beforeend', '<svg class="abs" width="1920" height="1080" style="left:0;top:0;overflow:visible"><path class="s0" fill="url(#gS)" style="filter:drop-shadow(0 0 40px rgba(120,130,255,.7))"/><path class="s1" fill="none" stroke="#b4beff" stroke-width="10"/><path class="s2" fill="none" stroke="#c39bff" stroke-width="10"/></svg>');
+    o.s = [z.querySelector('.s0'), z.querySelector('.s1'), z.querySelector('.s2')];
+    if (withPh) phrase(z, 'des *formes* se transforment,', [T(3,'des',2),T(3,'formes'),T(3,'se'),T(3,'transforment')], {y:120, fs:110});
+  }
+  if (kind === 2){
+    o.cnt = el('div','cnt',z,'','0'); el('div','cntl',z,'','vues');
+    o.chart = el('div','chart glass',z); o.pct = el('div','pct',o.chart,'','+0 %');
+    o.bars = BARH.map((h,k) => el('div','bar7',o.chart,`left:${44 + k*80}px;height:${h*340}px`));
+    if (withPh) phrase(z, 'des *chiffres* s\'animent,', [T(3,'des',3),T(3,'chiffres'),T(3,'saniment')], {y:120, fs:110});
+  }
+  if (kind === 3){
+    o.img = el('div','abs',z,'left:460px;top:390px;width:1000px;height:560px', IMG_SVG);
+    o.ig = [...o.img.querySelectorAll('.ig')]; o.sun = o.img.querySelector('.sun');
+    if (withPh) phrase(z, 'des *images* se construisent | et _disparaissent_.', [T(3,'des',4),T(3,'images'),T(3,'se',2),T(3,'construisent'),T(3,'et'),T(3,'disparaissent')], {y:70, fs:100});
+  }
+  return o;
+}
+const typed = (s, u, t0, cps) => s.slice(0, clamp(Math.floor((u - t0)*cps), 0, s.length));
+// u = temps « local » de la zone (temps vidéo pour le grand plan, temps en boucle pour les miniatures)
+function drawZone(o, u, t){
+  if (o.kind === 0){
+    const s1 = 'Il était une fois une idée', s2 = 'qui devient une histoire.';
+    const a = typed(s1, u, 11.95, 30), b = typed(s2, u, 12.95, 30), car = Math.sin(t*9) > -0.2 ? 1 : 0;
+    const h1 = a + (b.length === 0 ? `<span class="caret" style="opacity:${car}"></span>` : ''), h2 = b + (b.length ? `<span class="caret" style="opacity:${car}"></span>` : '');
+    if (o.l1._h !== h1){ o.l1.innerHTML = h1; o.l1._h = h1; } if (o.l2._h !== h2){ o.l2.innerHTML = h2; o.l2._h = h2; }
+    o.ch.forEach((c,k) => { const p = prog(u, 12.05 + k*0.16, 12.4 + k*0.16, E.expo);
+      c.style.opacity = p; c.style.transform = `translate(${c._x + 8*Math.sin(t*1.1+k)}px,${c._y + lerp(30,0,p) + 10*Math.cos(t*0.9+k*1.7)}px) translate(-50%,-50%) scale(${lerp(0.8,1,p)})`;
+      c.style.filter = p < 0.98 ? `blur(${10*(1-p)}px)` : 'none'; });
+  }
+  if (o.kind === 1){
+    const R = 250 * clamp(prog(u, 13.15, 13.5, E.back), 0, 1.2);
+    const [i,j,p] = shapeAt(u, 0); o.s[0].setAttribute('d', R > 1 ? shapePath(i, j, p, R, 960, 650, t*0.5) : 'M0 0');
+    const [i1,j1,p1] = shapeAt(u, 0.18); o.s[1].setAttribute('d', R > 1 ? shapePath((i1+2)%5, (j1+2)%5, p1, R*0.42, 400, 680, -t*0.8) : 'M0 0');
+    const [i2,j2,p2] = shapeAt(u, 0.3); o.s[2].setAttribute('d', R > 1 ? shapePath((i2+3)%5, (j2+3)%5, p2, R*0.42, 1520, 680, t*0.7) : 'M0 0');
+  }
+  if (o.kind === 2){
+    const n = Math.round(12480*prog(u, 14.82, 15.9, E.expo)) + Math.max(0, Math.floor((u - 15.9)*23));
+    o.cnt.textContent = String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    o.pct.textContent = '+' + Math.round(248*prog(u, 15.0, 15.9, E.expo)) + ' %';
+    o.bars.forEach((b,k) => { const p = prog(u, 14.9 + k*0.09, 15.4 + k*0.09, E.back); b.style.transform = `scaleY(${clamp(p,0,1.2)*(1 + 0.05*Math.sin(t*3 + k))})`; });
+  }
+  if (o.kind === 3){
+    const reb = u > tDis + 1.0, R0 = reb ? u - (tDis + 1.0) + tIm : u, outE = reb ? 0 : prog(u, tDis - 0.02, tDis + 0.38, E.o3);
+    o.ig.forEach((g,k) => {
+      const st = prog(R0, tIm + 0.05 + k*0.09, tIm + 0.5 + k*0.09, E.io3), fl = prog(R0, tCons + 0.1 + k*0.05, tCons + 0.5 + k*0.05);
+      if (g.classList.contains('fsky')) g.style.opacity = fl*(1-outE);
+      else { g.style.strokeDasharray = '1 1'; g.style.strokeDashoffset = 1 - st; g.style.fillOpacity = g.classList.contains('ln0') ? 0 : fl; g.style.opacity = (st > 0 ? 1 : 0)*(1 - outE); }
+      g.style.transformBox = 'fill-box'; g.style.transformOrigin = 'center';
+      g.style.transform = outE > 0 ? `translate(${(rnd(k,20)-0.5)*500*outE}px,${-(150 + 300*rnd(k,21))*outE}px) rotate(${(rnd(k,22)-0.5)*40*outE}deg)` : 'none';
+    });
+    o.sun.setAttribute('cy', lerp(330, 220, prog(R0, tCons, tCons + 0.6, E.o3)));
+    o.img.style.filter = outE > 0.01 ? `blur(${16*outE}px)` : 'none';
+  }
+}
+const ZPOS = [[0,0],[1920,0],[1920,1080],[0,1080]];
+const ZON = [0,1,2,3].map(k => makeZone(k, GZ, true));
+TC.sparks(960, 640, tDis + 0.05, 26, 900, false, 31);
+// caméra entre les zones : [heure, x, y, échelle] ; mouvements en fouetté (flou seulement là)
+const CAM = [[11.7,0,0,1],[13.05,0,0,1],[13.33,1920,0,1],[14.5,1920,0,1],[14.78,1920,1080,1],[15.92,1920,1080,1],[16.2,0,1080,1],[18.12,0,1080,1],[18.9,0,0,0.5]];
+function camAt(t){ if (t <= CAM[0][0]) return CAM[0].slice(1); for (let i=0;i<CAM.length-1;i++){ const a = CAM[i], b = CAM[i+1]; if (t <= b[0]){ const p = prog(t, a[0], b[0], i === CAM.length-2 ? E.ioq : E.io3);
+  return [lerp(a[1],b[1],p), lerp(a[2],b[2],p), lerp(a[3],b[3],p)]; } } return CAM[CAM.length-1].slice(1); }
+// ensuite : les 4 zones tournent autour du clap
+const ORB = [[330,470],[1590,470],[1590,830],[330,830]];
+function zoneXf(k, t){
+  const [cx, cy, s] = camAt(t), push = 1 + 0.03*Math.sin(t*0.6);
+  let x = (ZPOS[k][0] - cx)*s, y = (ZPOS[k][1] - cy)*s, sc = s;
+  if (s > 0.99){ x = 960 + (x - 960)*push; y = 560 + (y - 560)*push; sc *= push; }
+  const o = prog(t, 19.25, 20.05, E.ioq);
+  const ox = ORB[k][0] - 250 + 14*Math.sin(t*0.9 + k*1.6), oy = ORB[k][1] - 140 + 12*Math.cos(t*0.8 + k);
+  x = lerp(x, ox, o); y = lerp(y, oy, o); sc = lerp(sc, 0.26, o);
+  const q = prog(t, 23.0, 23.45, E.i2);                     // tout se rassemble au centre
+  x = lerp(x, 960, q); y = lerp(y, 600, q); sc = lerp(sc, 0.005, q);
+  return {x, y, sc, a: 1 - prog(t,23.3,23.45)};
+}
+function gZ(t){
+  if (!vis(GZ, prog(t,11.75,12.05) * (1 - prog(t,23.35,23.5)))) return;
+  const [cx, cy] = camAt(t), [cx0, cy0] = camAt(t - 1/60), vx = Math.abs(cx - cx0), vy = Math.abs(cy - cy0);
+  fx(GZ, 'GZ', clamp(vx*0.35, 0, 40), 12*(1 - prog(t,11.75,12.1,E.o3)) + clamp(vy*0.04, 0, 4));
+  ZON.forEach((o,k) => { const z = zoneXf(k, t);
+    if (z.x > 1920 || z.y > 1080 || z.x + 1920*z.sc < 0 || z.y + 1080*z.sc < 0){ o.el.style.display = 'none'; return; }
+    o.el.style.display = ''; o.el.style.opacity = z.a;
+    o.el.style.transform = `translate(${z.x}px,${z.y}px) scale(${z.sc})`;
+    o.bg.style.opacity = prog(t, 18.2, 18.8);
+    drawZone(o, t, t); });
+}
+
+/* ================= 5 · « comment raconter autant sans filmer une seule scène ? » (19,2 → 23,5) ================= */
+const G5 = $('#G5');
+$('#clapC').innerHTML = `<svg class="abs" style="left:80px;top:70px" width="260" height="260" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="10" width="18" height="10.5" rx="1.6"/><path d="M3 14h18" opacity=".5"/><g id="arm"><path d="M3 10l1.6-4.6 16 0-1.6 4.6z"/><path d="M8 5.4l-1.5 4.6M13 5.4l-1.5 4.6M18 5.4l-1.5 4.6"/></g></svg>`;
+$('#arm').style.transformBox = 'fill-box'; $('#arm').style.transformOrigin = '0% 100%';
+const xClap = CROSS($('#clapC'), 480, 480);
+const pB = phrase(G5, 'Comment raconter *autant* de choses | sans filmer une seule *scène* ?', [T(4,'comment'),T(4,'raconter'),T(4,'autant'),T(4,'de'),T(4,'choses'),T(4,'sans'),T(4,'filmer'),T(4,'une'),T(4,'seule'),T(4,'scene')], {y:70, fs:88});
+TC.sparks(960, 650, tFil + 0.1, 14, 500, false, 41);
+function g5(t){
+  if (!vis(G5, prog(t,19.2,19.4) * (1 - prog(t,23.35,23.5)))) return;
+  const a = prog(t, 19.55, 20.1, E.expo), q = prog(t, 23.0, 23.45, E.i2), C = $('#clapC');
+  C.style.opacity = a; C.style.filter = a < 0.98 ? `blur(${14*(1-a)}px)` : 'none';
+  C.style.transform = `translate(0px,${8*Math.sin(t*1.4) - 50*q}px) perspective(1200px) rotateY(${lerp(-40,0,a) + 6*Math.sin(t*0.9)}deg) scale(${lerp(0.7,1,a)*(1-q)})`;
+  $('#arm').style.transform = `rotate(${-14 - 10*Math.sin(t*2.2)}deg)`;
+  drawCross(xClap, t, tFil);
+  const qb = prog(t, tScene + 0.05, tScene + 0.45, E.back);
+  $('#qb').style.transform = `scale(${clamp(qb,0,1.3)*(1-q)}) rotate(${10*Math.sin(t*2)}deg)`;
+  phExit(pB, t, 23.0);
+}
+
+/* ================= 6 · « c'est ce qu'on appelle le motion design » (23,1 → fin) ================= */
+const G6 = $('#G6');
+const rings6 = [0,1,2,3].map(() => el('div','ring',G6));
+const pT = phrase(G6, 'C\'est ce qu\'on appelle | le [motion~design].', [T(5,'cest'),T(5,'ce'),T(5,'quon'),T(5,'appelle'),T(5,'le'),T(5,'motion')], {y:330, fs:132});
+TC.sparks(960, 560, tMot + 0.15, 24, 1100, false, 51);
+function g6(t){
+  if (!vis(G6, prog(t,23.1,23.3))) return;
+  TC.orb($('#orbA'), t, [{t0:23.15, t1:24.05, x0:960, y0:600, x1:960, y1:560, s0:0.15, s1:1.5, fade:0.2}]);
+  rings6.forEach((r,k) => { const t0 = (k < 2 ? 23.92 : tMot + 0.05) + (k%2)*0.18, p = prog(t, t0, t0 + 1.6, E.o3);
+    r.style.opacity = p > 0 && p < 1 ? 0.8*(1-p) : 0; r.style.transform = `scale(${0.3 + 10*p})`; });
+  G6.style.transformOrigin = '960px 540px'; G6.style.transform = `scale(${1 + 0.05*prog(t,23.9,26.0) + 0.04*prog(t,27,32)})`;
+}
+
+/* ================= 7 · retour à l'écran : « vous découvrez sa puissance » (25,9 → 32,2) ================= */
+const pO1 = phrase(top, 'Et le plus *intéressant*,', [T(6,'et'),T(6,'le'),T(6,'plus'),T(6,'interessant')], {y:110, fs:96});
+const pO2 = phrase(top, 'Vous découvrez sa [puissance] | sans même vous en rendre _compte_.', [T(6,'vous'),T(6,'decouvrir'),T(6,'sa'),T(6,'puissance'),T(6,'sans'),T(6,'meme'),T(6,'vous',2),T(6,'en',2),T(6,'rendre'),T(6,'compte')], {y:40, fs:84});
+outer.insertAdjacentHTML('beforeend', `<div id="player"><div class="abs" style="left:0;top:12px;width:40px;height:40px;display:flex;align-items:center;justify-content:center">${ICO.play}</div>
+  <div class="abs" style="left:62px;right:120px;top:28px;height:8px;border-radius:4px;background:rgba(255,255,255,.16)"><div id="pfill"></div></div>
+  <div id="ptime" class="abs" style="right:0;top:6px;font-size:40px;font-weight:560;font-variant-numeric:tabular-nums">0:00</div></div><div id="pulse"></div>`);
+const MINI = [[245,450,'Mots',0],[1675,450,'Formes',1],[245,760,'Chiffres',2],[1675,760,'Images',3]].map((m,k) => {
+  const d = el('div','mini glass',outer,`left:${m[0]-192}px;top:${m[1]-108}px`); const zw = el('div','zw',d,'background:radial-gradient(ellipse at 50% 40%, #1f2a7a, #0a0d24 75%)');
+  const z = makeZone(m[3], zw, false);
+  const lab = el('div','mlab',outer,`left:${m[0]-192}px;top:${m[1]+122}px`, m[2]); return {d, z, lab, t0: 27.75 + k*0.28, x: m[0]}; });
+const LOOP = [[11.95, 2.4],[13.4, 1.8],[14.82, 2.2],[tIm, 1.6]];
+function g7(t, S){
+  if (vis(outer, prog(t,27.5,27.7))){
+    MINI.forEach((m,k) => { const a = prog(t, m.t0, m.t0 + 0.5, E.expo), side = m.x < 960 ? -1 : 1;
+      const lit = Math.exp(-Math.pow((t - tPui - 0.15 - 0.06*k)/0.25, 2));
+      m.d.style.opacity = a; m.lab.style.opacity = a;
+      m.d.style.transform = `translate(${side*lerp(120,0,a)}px,${6*Math.sin(t*1.2+k)}px) perspective(900px) rotateY(${-side*lerp(30,8,a)}deg) scale(${1 + 0.08*lit})`;
+      m.d.style.boxShadow = `0 0 ${20 + 90*lit}px rgba(120,140,255,${0.3 + 0.6*lit}), inset 0 1.5px 0 rgba(255,255,255,.09)`;
+      m.d.style.filter = a < 0.98 ? `blur(${12*(1-a)}px)` : 'none';
+      const L = LOOP[k], u = L[0] + ((t - m.t0) % L[1] + L[1]) % L[1];
+      drawZone(m.z, k === 1 ? t : u, t); });
+    const pl = $('#player'); pl.style.opacity = prog(t, 27.2, 27.7, E.expo);
+    pl.style.top = (S.cy + 540*S.k + 34) + 'px';
+    $('#pfill').style.width = (clamp(t/32.2,0,1)*100) + '%';
+    $('#ptime').textContent = '0:' + String(Math.floor(t)).padStart(2,'0');
+    const pu = prog(t, tPui, tPui + 1.0, E.o3), P = $('#pulse');
+    P.style.opacity = pu > 0 && pu < 1 ? (1 - pu) : 0; P.style.top = S.cy + 'px';
+    P.style.transform = `scale(${S.k/0.5*(1 + 0.25*pu)})`;
+  }
+  phExit(pO1, t, 27.5);
+}
+
+/* ================= décor et image complète ================= */
+function update(t){
+  TC.wordFrame(t);
+  const S = screenK(t), k = S.k;
+  // début : orbite autour de l'écran, plongée sur le REC, retour au centre ; fin : on tourne autour de l'écran
+  const sway = (t < 5.4 ? (t < 2.7 ? 0 : 1 - prog(t,4.8,5.4)) : prog(t,26.3,27.0)) * 1;
+  const ryv = (t < 2.7 ? ry1(t) : 6*Math.cos((t-2.7)*0.9)) * (t < 5.4 ? 1 - prog(t,4.8,5.4) : 0) + sway*(t > 26 ? 9*Math.sin((t-26.3)*0.8) : 0);
+  const rxv = (t < 2.7 ? rx1(t) : -3) * (t < 5.4 ? 1 - prog(t,4.8,5.4) : 0) + (t > 26 ? 3*prog(t,26.3,27)*Math.cos((t-26.3)*0.7) : 0);
+  const rot = (t < 5.4 || t > 26) ? `perspective(1700px) rotateY(${ryv}deg) rotateX(${rxv}deg)` : 'none';
+  { const p1 = prog(t,2.75,3.25,E.ioq), p2 = prog(t,4.05,4.45,E.ioq), p3 = prog(t,4.8,5.4,E.ioq);
+    let cs = lerp(lerp(lerp(1, 2.1 + 0.12*prog(t,3.25,4.05), p1), 1.15, p2), 1, p3);
+    let fx0 = lerp(lerp(960, 960 - 960*k + 280*k, p1), 960, p2), fy0 = lerp(lerp(S.cy, S.cy - 540*k + 150*k, p1), S.cy, p2);
+    let tx = 960, ty = lerp(lerp(S.cy, 640, p1), S.cy, p2);
+    if (t > 26){ const q = prog(t,27.7,28.5,E.io3), r = prog(t,28.5,29.3,E.io3), z = prog(t,29.35,29.75,E.io3);
+      const px = lerp(lerp(0, 240, q), -240, r) * (1 - z), sc = 1 + 0.12*(q - z*q) + 0.1*prog(t,29.8,31.7,E.io3);
+      cs = sc; fx0 = 960 - px/ (sc || 1); fy0 = 600; tx = 960; ty = 600; }
+    $('#cam').style.transform = `translate(${tx - fx0*cs}px,${ty - fy0*cs}px) scale(${cs})`;
+    const v1 = Math.abs(prog(t,2.75,3.25) - prog(t-1/60,2.75,3.25)) + Math.abs(prog(t,4.05,4.45) - prog(t-1/60,4.05,4.45));
+    $('#cam').style.filter = v1 > 0.01 ? `blur(${clamp(v1*140,0,6)}px)` : 'none'; }
+  const xf = `translate(${960 - 960*k}px,${S.cy - 540*k}px) scale(${k})`;
+  $('#scr').style.transformOrigin = `960px ${S.cy}px`; $('#scr').style.transform = rot;
+  $('#scr').style.filter = t < 1.4 ? `blur(${16*(1 - prog(t,0,1.4,E.o3))}px)` : 'none';
+  inner.style.transform = xf; bezel.style.transform = xf;
+  inner.style.borderRadius = (k > 0.995 ? 0 : 44) + 'px';
+  bezel.style.opacity = 1 - prog(k, 0.85, 0.99);
+  g1(t); g2(t); g3(t); gZ(t); g5(t); g6(t); g7(t, S);
+  phExit(pA1, t, 4.7);
+  vis(top, (t < 5 ? 1 : 0) + (t > 25.9 ? 1 : 0));
+  // décor intérieur (le halo suit l'objet important)
+  let gx = 960, gy = 560, gi = 1;
+  if (t < 5.4) gi = lerp(0.35, 1, S.dive);
+  else if (t < 9.2){ const kk = t < XT[1]-0.2 ? 0 : t < XT[2]-0.2 ? 1 : 2; gx = 960 + (kk-1)*470; gy = 640; }
+  else if (t < 12) gi = lerp(0.4, 1.25, prog(t, tTout, tTout+0.4));
+  else if (t > 19.3 && t < 23.3){ gy = 650; }
+  TC.bgInit(bgi);
+  TC.drawBG(t, { gx, gy, gi,
+    waves: {a: Math.max(0.6*prog(t,tTout,tTout+0.8)*(1-prog(t,11.7,12.2)), 0.35*prog(t,18.3,19)*(1-prog(t,23,23.4)), prog(t,23.9,24.8)), y: 950},
+    arc: {a: 0.8*prog(t,19.3,20)*(1-prog(t,23,23.4)), head: lerp(300, 1900, prog(t,19.3,23))},
+    particles: t > 10 ? 1 : 0 });
+  // décor extérieur (seulement quand on voit l'écran de l'extérieur)
+  if (k < 0.999){ TC.bgInit(bgo); TC.drawBG(t, { gx: 960, gy: S.cy, gi: 1, arc: {a: 0.7*(t < 6 ? 1 : prog(t,26.5,27.5)), head: lerp(400, 1800, t < 6 ? prog(t,0,5) : prog(t,26.5,31.5))}, particles: 0.7 }); }
+  $('#fade').style.opacity = prog(t, 31.75, 32.2);
+}
+TC.run(DUR, update, () => {});
+})();
+</script>
+</body>
+</html>
