@@ -1,0 +1,3 @@
+template/assets/img/*.jpg
+template/assets/img/*.png
+__pycache__/
