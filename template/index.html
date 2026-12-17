@@ -2,131 +2,152 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<!-- MODÈLE Trois Coups 16:9 : 4 scènes de démonstration (15 s) avec les gestes du style.
-     Remplacer textes, objets et horaires (voix + 0,5 s) par ceux de la vidéo. Exemple complet : examples/raconteur-v3. -->
-<style>
-@font-face { font-family: 'InterV'; src: url('assets/fonts/Inter.ttf') format('truetype'); font-weight: 100 900; }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { width: 1920px; height: 1080px; overflow: hidden; background: #05070f; }
-#main { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: 'InterV', sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
-#bgc { position: absolute; inset: 0; }
-.grp { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; visibility: hidden; transform-origin: 0 0; }
-.abs { position: absolute; }
-.ph { position: absolute; left: 0; width: 1920px; text-align: center; font-weight: 560; white-space: nowrap; }
-.ln { display: block; }
-.w { display: inline-block; position: relative; opacity: 0; }
-.cap { padding: 0 .26em; border-radius: .5em; background: rgba(120,135,255,.15); box-shadow: 0 0 40px rgba(110,125,255,.35), inset 0 0 0 2px rgba(170,180,255,.25); }
-.ul { position: absolute; left: 3%; right: 3%; bottom: -.02em; height: .07em; border-radius: .04em; background: #9fb0ff; box-shadow: 0 0 14px rgba(140,160,255,.8); transform: scaleX(0); transform-origin: 0 50%; }
-.glass { background: linear-gradient(180deg, rgba(150,160,235,.14), rgba(60,68,140,.07)); border: 1.5px solid rgba(255,255,255,.12); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.09), 0 30px 70px rgba(0,0,0,.45); }
-.chip { position: absolute; height: 86px; border-radius: 43px; padding: 0 36px; display: flex; align-items: center; gap: 16px; font-size: 40px; font-weight: 500; white-space: nowrap; }
-.tick { width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: none; background: #3554e6; box-shadow: 0 0 16px rgba(80,110,255,.9); }
-.card { position: absolute; width: 300px; height: 380px; border-radius: 30px; overflow: hidden; }
-.card .img { position: absolute; left: 14px; right: 14px; top: 14px; height: 230px; border-radius: 18px; }
-.card .l1, .card .l2 { position: absolute; left: 22px; height: 14px; border-radius: 7px; background: rgba(255,255,255,.25); }
-.card .l1 { top: 272px; width: 190px; } .card .l2 { top: 302px; width: 120px; background: rgba(255,255,255,.14); }
-.orb { position: absolute; left: 0; top: 0; width: 440px; height: 440px; margin: -220px 0 0 -220px; border-radius: 50%; opacity: 0;
-  background: radial-gradient(circle,#fff 0%,#fff 16%,rgba(232,236,255,.62) 34%,rgba(170,185,255,.18) 55%,rgba(160,175,255,0) 72%); }
-.avatar { position: absolute; border-radius: 50%; background: url('assets/img/profil.jpg') center/cover, radial-gradient(circle at 40% 35%, #8fa2ff, #2F4AC0 70%); } /* mettre sa photo dans assets/img/profil.jpg */
-.ring { position: absolute; border-radius: 50%; background: conic-gradient(from 0deg, #2F4AC0, #9fb0ff, #e6e9ff, #2F4AC0); }
-#cursor { position: absolute; left: 0; top: 0; width: 70px; height: 70px; opacity: 0; }
-#fade { position: absolute; inset: 0; background: #000; opacity: 0; }
-</style>
+<!-- MODÈLE v2 Trois Coups 16:9 : démo de 22 s des gestes de la référence (soie noire + téléphone 3D, carte détachée,
+     texte tapé, retournement vers une photo, pastilles barrées, ordinateur 3D + compteur, soulignement lumineux,
+     raccord « objet devient fond » vers le bleu roi, travelling fouetté, lavande + photo + viseur, interrupteurs).
+     Remplacer textes, objets et horaires (voix + 0,5 s). -->
+<link rel="stylesheet" href="assets/lib/tc16.css">
 <script src="assets/lib/gsap.min.js"></script>
 <script src="assets/lib/tc16-engine.js"></script>
 </head>
 <body>
-<div id="main" data-composition-id="main" data-width="1920" data-height="1080" data-duration="15">
+<div id="main" data-composition-id="main" data-width="1920" data-height="1080" data-duration="22">
   <audio src="assets/mix.wav"></audio>
   <canvas id="bgc" width="1920" height="1080"></canvas>
-  <div id="G1" class="grp"><div id="row" class="abs" style="left:0;top:0;width:1920px;height:1080px;transform-origin:960px 600px"></div></div>
-  <div id="G2" class="grp"><div id="world2" class="abs" style="transform-origin:0 0"></div></div>
-  <div id="G3" class="grp"></div>
-  <div id="G4" class="grp"></div>
+  <div id="GA" class="grp"></div>
+  <div id="GC" class="grp"></div>
+  <div id="GD" class="grp"></div>
+  <div id="GE" class="grp"><div id="railW" class="abs" style="left:0;top:0;width:1920px;height:1080px"></div></div>
+  <div id="GF" class="grp"></div>
+  <div id="GG" class="grp"></div>
+  <div id="fl1" class="flood"></div><div id="fl2" class="flood"></div>
   <div id="orbA" class="orb"></div>
-  <svg id="cursor" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10 19z" fill="#fff" stroke="#1D234C" stroke-width="1.3" stroke-linejoin="round"/></svg>
   <div id="fade"></div>
 </div>
 <script>
 (function(){
-const {$, el, show, prog, lerp, clamp, E, curve, fx, vel, phrase, phExit, ICO} = TC;
-const DUR = 15;
+const {$, el, show, prog, lerp, clamp, E, curve, fx, vel, phrase, ICO} = TC;
+const DUR = 22;
 
-/* ===== 1 · objet en perspective + mise au point (0 → 4,2) ===== */
-const G1 = $('#G1'), row = $('#row');
-const GR = [['#3a4fd6','#9b6cff'],['#1f8fb0','#3a4fd6'],['#7c4dff','#e0609a'],['#2c3e9e','#57c3ff']];
-const cards = [0,1,2,3].map(k => el('div','card glass',row,`left:${420+k*300-150+k*20}px;top:430px`,`<div class="img" style="background:linear-gradient(150deg,${GR[k][0]},${GR[k][1]})"></div><div class="l1"></div><div class="l2"></div>`));
-const p1 = phrase(G1, 'Une phrase qui *arrive* | mot à mot.', [0.5,0.8,1.0,1.3,1.6,1.8,2.0], {y:80});
-const ry = curve([[0,-30],[1.6,-12],[2.6,0]]), rx = curve([[0,14],[2.6,0]]);
-function g1(t){
-  if (!show(G1, 1 - prog(t,4.0,4.25))) return;
-  const s = 1 + 0.06*prog(t,0,4.2); G1.style.transform = `translate(${960*(1-s)}px,${600*(1-s)}px) scale(${s})`;
-  row.style.transform = `perspective(1500px) rotateY(${ry(t)}deg) rotateX(${rx(t)}deg)`;
-  fx(row, 'row', 0, 18*(1-prog(t,0,1.0,E.o3)));                 // mise au point (flou de profondeur)
-  cards.forEach((c,k) => { const p = prog(t,2.4+k*0.12,2.8+k*0.12,E.back);
-    c.style.boxShadow = `0 0 ${60*clamp(p,0,1)}px rgba(100,120,255,.6), inset 0 0 0 ${3*clamp(p,0,1)}px #8d9eff`; });
-  TC.phExit(p1, t, 3.8);
+/* ===== A · soie noire, téléphone 3D, carte qui se détache, texte tapé, retournement, pastilles barrées (0 → 7,4) ===== */
+const GA = $('#GA');
+const ph = TC.phone(GA, 420); ph.el.style.left = '750px'; ph.el.style.top = '170px';
+const mini = el('div','dcard',ph.screen,'position:absolute;left:24px;right:24px;top:120px;height:300px',null);
+el('div','orb3d',mini,'left:40px;top:60px;width:90px;height:90px',null); el('div','squircle',mini,'left:150px;top:80px;width:60px;height:60px',null);
+const miniWave = TC.wave(mini, 14, 'right:30px;top:60px;height:80px'); el('div','',mini,'position:absolute;left:40px;bottom:40px;width:150px;height:26px;border-radius:13px;background:#fff',null);
+const card = el('div','dcard',GA,'position:absolute;left:560px;top:300px;width:800px;height:420px;transform-origin:50% 50%',null);
+const front = el('div','',card,'position:absolute;inset:0',null);
+const typed = el('div','',front,'position:absolute;left:60px;top:120px;font-size:96px;font-weight:700;letter-spacing:-3px;white-space:nowrap',null);
+const tUl = el('div','ul',typed,'left:0;right:auto;width:330px;bottom:-14px;height:6px',null);
+const type1 = TC.typer(typed.appendChild(document.createElement('span')), "Rien n'est filmé.", 2.55, 45);
+const back = el('div','photo bw',card,'position:absolute;inset:0;display:none','<img src="assets/img/photo1.jpg">');
+const ball = el('div','orb3d',GA,'left:0;top:0;width:70px;height:70px;margin:-35px 0 0 -35px',null);
+const trails = TC.ghosts(GA, 'orb3d', 3); GA.querySelectorAll('.ghost').forEach(g => { g.style.width = g.style.height = '70px'; g.style.margin = '-35px 0 0 -35px'; });
+const pills = ['Caméra','Décor','Acteur'].map((p,k) => TC.pill(GA, p, false, `left:${640+k*230}px;top:760px;opacity:0`));
+const phY = curve([[0,-18],[2.0,-8]]), cardS = curve([[1.9,.55],[2.35,1.0],[7.3,1.04]]);
+const ballPos = t => { const p = prog(t,2.05,2.5,E.o3); return [lerp(700,1250,p), 420 - 120*Math.abs(Math.sin(p*Math.PI*2))]; };
+function gA(t){
+  if (!show(GA, 1 - prog(t,7.35,7.5))) return;
+  const s = 1 + 0.05*prog(t,0,7.4); GA.style.transform = `translate(${960*(1-s)}px,${540*(1-s)}px) scale(${s})`;
+  // téléphone : orbite douce + mise au point, puis recule flou quand la carte se détache
+  const away = prog(t,1.9,2.4,E.io3);
+  ph.el.style.transform = `perspective(1600px) rotateY(${phY(t)}deg) rotateX(4deg) translateX(${-420*away}px) scale(${1-0.15*away})`;
+  fx(ph.el, 'ph', 0, 16*(1-prog(t,0,0.8,E.o3)) + 10*away); ph.el.style.opacity = 1 - 0.6*away;
+  miniWave._frame(t, 1); mini.style.opacity = 1 - prog(t,1.85,1.95);
+  // carte détachée (montée en Z) puis retournement vers la photo
+  const c = prog(t,1.9,2.0); card.style.opacity = c; card.style.visibility = c > 0 ? 'visible' : 'hidden';
+  const f = t < 7.0 ? TC.flip(card, front, back, t, 4.3, 0.33) : TC.flip(card, back, front, t, 7.0, 0.3);
+  const flipping = (t > 4.3 && t < 4.63) || (t > 7.0 && t < 7.3);
+  card.style.transform = `scale(${cardS(t)}) ` + card.style.transform;
+  fx(card, 'card', flipping ? f.blur : 0, 8*(1-prog(t,1.9,2.4,E.o3)));
+  // boule qui rebondit avec traînées fantômes
+  const b = ballPos(t), bo = prog(t,2.0,2.08)*(1-prog(t,2.5,2.6)); show(ball, bo); ball.style.transform = `translate(${b[0]}px,${b[1]}px)`; trails(ballPos, t, bo > 0);
+  type1(t); tUl.style.transform = `scaleX(${prog(t,3.4,3.85,E.o3)})`;
+  // pastilles qui arrivent puis sont barrées une par une
+  pills.forEach((p,k) => { const a = prog(t,4.6+k*0.08,5.0+k*0.08,E.expo); p.style.opacity = a; p.style.transform = `translateY(${24*(1-a)}px)`; TC.strike(p, t, 5.2 + k*0.55); });
 }
 
-/* ===== 2 · travelling sur une phrase, puis recul (4,2 → 8,6) ===== */
-const G2 = $('#G2'), w2 = $('#world2');
-const l2 = phrase(w2, 'Une longue phrase qui *défile* | puis la caméra _recule_.', [4.5,4.8,5.0,5.3,5.6,5.9,6.1,6.3,6.6], {y:-110, left:0, fs:150, lag:0.1});
-const lay2 = el('div','',w2,'position:absolute;left:0;top:0;transform-origin:0 0',null);
-const chipRow = el('div','',lay2,'position:absolute;left:0;top:660px;width:1920px;display:flex;justify-content:center;gap:24px',null);
-const chips = ['Premier','Deuxième','Troisième'].map(txt => el('div','chip glass',chipRow,'position:relative;opacity:0',`<span class="tick">${ICO.check}</span>${txt}`));
-const cam2 = TC.travel(w2, l2, {t0:4.2, tz:7.0, dz:0.4, width:1600, cy:520, cy1:430, layer: lay2});
-function g2(t){
-  if (!show(G2, prog(t,4.2,4.4) * (1 - prog(t,8.4,8.55)))) return;
-  const c = cam2.apply(t);
-  const wh = tt => 1700*prog(tt,8.2,8.5,E.i2);                    // coup de fouet de sortie = seul flou directionnel
-  G2.style.transform = `translateX(${-wh(t)}px)`;
-  fx(G2, 'G2', vel(wh,t)*0.7, (1-prog(t,4.2,4.6,E.o3))*16);
-  chips.forEach((ch,k) => { const p = prog(t,7.3+k*0.12,7.7+k*0.12,E.expo); ch.style.opacity = p; ch.style.transform = `translateY(${30*(1-p)}px)`; });
+/* ===== C · ordinateur 3D sur soie bleue, pastille « mots », compteur 60 i/s, photo teintée (7,4 → 11,2) ===== */
+const GC = $('#GC');
+const lap = TC.laptop(GC, 900); lap.el.style.left = '510px'; lap.el.style.top = '260px';
+const lui = el('div','',lap.screen,'position:absolute;inset:0;background:linear-gradient(150deg,#2B3AAB,#1d2a8f);',null);
+el('div','abs',lui,'left:60px;top:60px;font-size:64px;font-weight:700','Texte'); el('div','orb3d',lui,'left:420px;top:60px;width:100px;height:100px',null);
+const lw = TC.wave(lui, 18, 'left:60px;bottom:60px;height:70px');
+const pM = TC.pill(GC, 'mots', false, 'left:380px;top:200px;opacity:0'); pM.querySelector('.pdot').remove(); pM.style.fontSize = '52px'; pM.style.height = '96px';
+const odoBox = el('div','pill pill-d',GC,'left:420px;top:780px;height:110px;font-size:72px;opacity:0',null);
+const odoEl = el('span','',odoBox,'',null); el('span','',odoBox,'font-size:40px;opacity:.8','i/s'); const odo = TC.odometer(odoEl, 2, 72);
+const duo = el('div','photo duo',GC,'left:1330px;top:330px;width:300px;height:380px;opacity:0','<img src="assets/img/photo2.jpg">');
+const lapS = curve([[7.4,1.35],[8.3,1.0],[11.2,0.97]]);
+function gC(t){
+  if (!show(GC, prog(t,7.35,7.45) * (1 - prog(t,10.9,11.1)))) return;
+  const s = lapS(t); GC.style.transformOrigin = '960px 540px'; GC.style.transform = `scale(${s}) translateY(${-60*prog(t,10.5,11.1,E.i2)}px)`;
+  lap.el.style.transform = `perspective(1800px) rotateY(${-12 + 3*Math.sin((t-7.4)*0.6)}deg) rotateX(6deg)`;
+  fx(GC, 'gc', 0, 14*(1-prog(t,7.4,8.0,E.o3)));
+  lw._frame(t, 1);
+  const a = prog(t,8.0,8.4,E.back); pM.style.opacity = clamp(a,0,1); pM.style.transform = `scale(${0.6+0.4*a})`;
+  const b = prog(t,8.5,8.9,E.expo); odoBox.style.opacity = b; odo(Math.round(60*prog(t,8.6,9.7,E.o3)*100)/100);
+  const d = prog(t,8.8,9.3,E.expo); duo.style.opacity = d; duo.style.transform = `translateY(${30*(1-d)}px) rotate(3deg)`;
 }
 
-/* ===== 3 · orbe puis grand texte qui entre de côté (8,4 → 11,8) ===== */
-const G3 = $('#G3');
-const p3 = phrase(G3, 'Un grand texte | au *centre*.', [9.0,9.2,9.4,9.6,9.8], {y:330, fs:130});
-const x3 = curve([[8.5,-1000],[8.65,-450],[8.8,-120],[8.92,-15],[9.0,0],[10.5,-90],[11.6,-30]]);
-function g3(t){
-  if (!show(G3, prog(t,8.5,8.6) * (1 - prog(t,11.5,11.8)))) return;
-  const ex = prog(t,11.4,11.8,E.i2);                               // sortie vers l'avant
-  G3.style.transformOrigin = '960px 470px'; G3.style.transform = `translate(${x3(t)}px,0) scale(${1+0.35*ex})`;
-  fx(G3, 'G3', t < 9.0 ? vel(x3,t)*0.6 : 0, 16*ex);              // flou seulement pendant l'entrée, pas pendant la lecture
-}
+/* ===== D · « motion design. » + soulignement à boule, le point devient le fond bleu roi (11 → 13,2) ===== */
+const GD = $('#GD');
+const pD = phrase(GD, '_motion~design_.', [11.25], {y:430, fs:140});
+function gD(t){ if (!show(GD, prog(t,11.0,11.1) * (1 - prog(t,13.1,13.2)))) return;
+  GD.style.transformOrigin = '960px 520px'; GD.style.transform = `scale(${1 + 0.04*prog(t,11,13.2)})`; }
 
-/* ===== 4 · fin : photo de profil, bouton, curseur (11,6 → 15) ===== */
-const G4 = $('#G4');
-const ring = el('div','ring',G4,'left:790px;top:300px;width:340px;height:340px',null);
-const av = el('div','avatar',G4,'left:802px;top:312px;width:316px;height:316px;border:8px solid #0b0e22',null);
-const btn = el('div','',G4,'position:absolute;left:770px;top:720px;width:380px;height:104px;border-radius:52px;background:#3554e6;box-shadow:0 0 40px rgba(80,110,255,.7);text-align:center;font-size:42px;font-weight:600;line-height:104px','<span id="btnT">S\'abonner</span>');
-const p4 = phrase(G4, 'Abonne-toi.', [12.2], {y:110, fs:112});
-function g4(t){
-  if (!show(G4, prog(t,11.6,11.75))) return;
-  const s = 1 + 0.05*prog(t,11.6,15); G4.style.transformOrigin = '960px 470px'; G4.style.transform = `scale(${s})`;
-  const a = prog(t,11.6,12.2,E.back); av.style.transform = ring.style.transform = `scale(${0.6+0.4*a})`; ring.style.transform += ` rotate(${(t-11.6)*55}deg)`;
-  av.style.filter = t < 12.1 ? `blur(${(14*(1-prog(t,11.6,12.1,E.o3))).toFixed(1)}px)` : 'none';
-  const b = prog(t,12.0,12.4,E.expo); btn.style.opacity = b; btn.style.transform = `translateY(${30*(1-b)}px) scale(${1-0.07*Math.sin(Math.PI*prog(t,12.9,13.06))})`;
-  const ab = prog(t,12.96,13.2); btn.style.background = `rgba(${lerp(53,255,ab)},${lerp(84,255,ab)},${lerp(230,255,ab)},${lerp(1,.14,ab)})`;
-  const bt = t < 12.96 ? "S'abonner" : 'Abonné ✓'; if ($('#btnT').textContent !== bt) $('#btnT').textContent = bt;
-  const cur = $('#cursor'), cin = prog(t,12.3,12.85,E.o3), cout = prog(t,13.6,14.1,E.i2); show(cur, cin*(1-cout));
-  cur.style.transform = `translate(${lerp(1350,948,cin)+300*cout}px,${lerp(980,765,cin)+190*cout}px)`;
-  $('#fade').style.opacity = prog(t,14.5,15);                     // fin 1 à 2 s après la dernière phrase
-}
+/* ===== E · bleu roi : rail lumineux, phrase, coup de fouet vers la suivante (13,1 → 16,4) ===== */
+const GE = $('#GE'), rw = $('#railW');
+el('div','',rw,'position:absolute;left:-400px;top:640px;width:5600px;height:3px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.8) 20%,rgba(255,255,255,.8) 80%,rgba(255,255,255,0))',null);
+const rb = el('div','orb3d',rw,'left:0;top:641px;width:34px;height:34px;margin:-17px 0 0 -17px;background:#fff;box-shadow:0 0 24px 8px #8fb0ff',null);
+const pE1 = phrase(rw, 'Et vous êtes toujours là.', [13.5,13.7,13.9,14.1,14.4], {y:430, fs:120, theme:'royal'});
+const pE2 = phrase(rw, 'Ce n\'est pas un _hasard_.', [15.3,15.5,15.6,15.75,15.9], {y:430, fs:120, theme:'royal'}); pE2.style.left = '1920px';
+const camE = curve([[13.1,0],[14.9,-60],[15.12,-1920],[16.4,-1960]]);
+function gE(t){ if (!show(GE, prog(t,13.1,13.2) * (1 - prog(t,16.25,16.4)))) return;
+  const x = camE(t); rw.style.transform = `translateX(${x}px)`;
+  fx(GE, 'ge', (t > 14.85 && t < 15.25) ? vel(camE,t)*0.6 : 0, 0);           // fouet = transition : seul flou directionnel
+  rb.style.left = (500 + 1700*prog(t,13.2,16.3,E.io3)) + 'px'; }
 
-/* ===== décor + orbes ===== */
+/* ===== F · lavande : photo noir et blanc, pastille qui change, viseur, formes flottantes (16,3 → 19,6) ===== */
+const GF = $('#GF');
+const ph2 = el('div','photo bw',GF,'left:560px;top:250px;width:420px;height:560px','<img src="assets/img/photo3.jpg">');
+const ph1 = el('div','photo bw',GF,'left:560px;top:250px;width:420px;height:560px','<img src="assets/img/photo1.jpg">');
+const vis = [0,1,2,3].map(k => el('div','viseur',GF,`left:${k%2?880:600}px;top:${k<2?330:640}px;border-width:${k<2?'4px 0 0':'0 0 4px'} ${k%2?'0 4px 0 0':'0 0 0 4px'};opacity:0`,null));
+const pF = TC.pill(GF, 'Image fixe', true, 'left:1060px;top:300px;opacity:0'); pF.querySelector('.pdot').remove();
+const fo = el('div','orb3d',GF,'left:1300px;top:640px;width:110px;height:110px',null), fq = el('div','squircle',GF,'left:1480px;top:500px;width:80px;height:80px',null);
+const pFtxt = phrase(GF, 'Un *mouvement*, on le suit.', [17.9,18.1,18.4,18.6,18.75], {y:850, fs:72, theme:'light'});
+function gF(t){ if (!show(GF, prog(t,16.3,16.45) * (1 - prog(t,19.5,19.65)))) return;
+  GF.style.transformOrigin = '960px 540px'; GF.style.transform = `scale(${1 + 0.035*prog(t,16.3,19.6)})`;
+  const sw = prog(t,17.3,17.65,E.io3); ph1.style.transform = `translateY(${-700*sw}px)`; fx(ph1,'ph1',0,0); ph1.style.filter = sw>0 && sw<1 ? `blur(0px ${(18*Math.sin(sw*Math.PI)).toFixed(1)}px) grayscale(1) contrast(1.15)` : '';
+  ph2.style.transform = `translateY(${700*(1-sw)}px)`;
+  const a = prog(t,16.6,17.0,E.back); pF.style.opacity = clamp(a,0,1); pF.style.transform = `scale(${0.7+0.3*a})`;
+  const lbl = t < 17.5 ? 'Image fixe' : 'Mouvement'; if (pF.querySelector('.ptx').textContent !== lbl) pF.querySelector('.ptx').textContent = lbl;
+  vis.forEach((v,k) => { const p = prog(t,17.7+k*0.03,18.0+k*0.03,E.o3); v.style.opacity = p; v.style.transform = `scale(${1.6-0.6*p})`; });
+  fo.style.transform = `translateY(${10*Math.sin(t*2.2)}px)`; fq.style.transform = `translateY(${8*Math.sin(t*1.8+1)}px) rotate(${12+6*Math.sin(t)}deg)`; }
+
+/* ===== G · liste d'interrupteurs qui s'allument, puis fin (19,5 → 22) ===== */
+const GG = $('#GG');
+const lc = el('div','lcard',GG,'position:absolute;left:660px;top:300px;width:600px;height:440px',null);
+const TG = ['Vitesse','Flou','Raccords','Son'].map((n,k) => { el('div','',lc,`position:absolute;left:50px;top:${50+k*95}px;font-size:40px;font-weight:600`,`<span style="opacity:.4;margin-right:18px">${k+1}</span>${n}`);
+  return TC.toggle(lc, false, `left:470px;top:${50+k*95}px`); });
+function gG(t){ if (!show(GG, prog(t,19.5,19.7))) return;
+  const s = 1 + 0.04*prog(t,19.5,22); GG.style.transformOrigin = '960px 520px'; GG.style.transform = `scale(${s})`;
+  const a = prog(t,19.5,19.9,E.expo); lc.style.opacity = a; lc.style.transform = `translateY(${40*(1-a)}px)`;
+  TG.forEach((g,k) => g._set(prog(t,20.2+k*0.18,20.4+k*0.18,E.o3)));
+  $('#fade').style.opacity = prog(t,21.5,22); }
+
+/* ===== décor : soie noire → soie bleue → nuit → bleu roi → lavande ===== */
 TC.bgInit($('#bgc'));
-TC.sparks(960, 560, 8.42, 12, 400, false, 7);
-const gx = curve([[0,900],[4.2,960],[8.5,960],[11.6,960],[15,960]]), gy = curve([[0,640],[4.2,560],[8.5,560],[11.6,470],[15,480]]);
+TC.sparks(1250, 420, 2.5, 10, 300, false, 3);
+const W = (t) => { const a = prog(t,10.95,11.2), b = prog(t,13.0,13.08), c = prog(t,16.2,16.45);
+  return { silk: 1-a, navy: a*(1-b), royal: b*(1-c), lav: c }; };
 function update(t){
-  TC.wordFrame(t); g1(t); g2(t); g3(t); g4(t);
-  TC.orb($('#orbA'), t, [{t0:8.3, t1:8.85, x0:1650, y0:470, x1:960, y1:520, s0:.5, s1:1.25}]);
-  TC.drawBG(t, { gx: gx(t), gy: gy(t), gi: 0.9 + 0.25*prog(t,8.2,8.5)*(1-prog(t,8.6,9)),
-    arc: { a: prog(t,0,.6)*(1-prog(t,3.5,4.2)), head: lerp(-300,2400,prog(t,.2,3.8,E.io3)) },
-    waves: { a: Math.max(prog(t,0.5,1.2)*(1-prog(t,4,4.4)), prog(t,11.8,12.6)*(1-prog(t,14.5,15))), y: 960 },
-    smoke: { a: prog(t,8.5,9)*(1-prog(t,11.4,11.8)), off: x3(t)*0.35 },
-    particles: prog(t,12,13)*(1-prog(t,14.5,15)) });
+  TC.wordFrame(t); gA(t); gC(t); gD(t); gE(t); gF(t); gG(t);
+  // raccords : point de « design. » → fond bleu roi ; orbe blanc → lavande
+  TC.flood($('#fl1'), t, 12.7, 0.37, [1480, 540, 30, 30, 15], '#2635A6');
+  TC.orb($('#orbA'), t, [{t0:16.0, t1:16.6, x0:1700, y0:640, x1:960, y1:540, s0:.4, s1:2.4}]);
+  TC.drawBG(t, { mix: W(t), silkTint: t > 7.4 ? 1 : 0, streaks: true, gx: 960, gy: 560, gi: 1, particles: 0 });
 }
-TC.run(DUR, update, () => cam2.reset());
+TC.run(DUR, update);
 })();
 </script>
 </body>
